@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Noorsafar — Light of the Journey | Solo Travel &amp; Food Trails in India</title>
+  <meta name="description" content="Solo travel across India on a budget, one plate at a time. Field-tested itineraries, food trails, local culture stories, and custom trip planning.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1c24;
+      --bg-deep: #0b151c;
+      --surface: #16262f;
+      --surface-elevated: #1c303b;
+      --line: #243945;
+      --line-strong: #324d5d;
+      --text: #f3ede4;
+      --muted: #a9b8bd;
+      --accent: #e0a847;
+      --accent-hover: #eab85e;
+      --accent-ink: #1a1208;
+      --accent2: #2bb3a3;
+      --font-display: "Playfair Display", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --max-w: 1120px;
+      --radius-lg: 20px;
+      --radius-md: 16px;
+      --shadow-sm: 0 8px 24px rgba(4, 10, 14, 0.24);
+      --shadow-lg: 0 18px 42px rgba(4, 10, 14, 0.42);
+      color-scheme: dark;
+    }
+
+    html {
+      scroll-padding-top: calc(82px + env(safe-area-inset-top, 0px));
+      scroll-behavior: smooth;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      overflow-x: clip;
+    }
+
+    h1,
+    h2,
+    h3 {
+      color: var(--text);
+      font-family: var(--font-display);
+      font-weight: 700;
+      margin: 0;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    .nav-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      padding-top: env(safe-area-inset-top, 0px);
+      background: linear-gradient(180deg, rgba(8, 20, 28, 0.42) 0%, rgba(8, 20, 28, 0) 100%);
+      border-bottom: 1px solid transparent;
+      transition: background-color 0.28s ease, backdrop-filter 0.28s ease, -webkit-backdrop-filter 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .nav-bar.scrolled {
+      background: rgba(15, 28, 36, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom-color: rgba(36, 57, 69, 0.8);
+      box-shadow: 0 8px 28px rgba(4, 10, 14, 0.28);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      gap: 12px 20px;
+      flex-wrap: wrap;
+    }
+
+    nav .logo {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.45rem;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      text-decoration: none;
+      text-shadow: 0 1px 12px rgba(8, 20, 28, 0.5);
+      transition: text-shadow 0.28s ease;
+    }
+
+    nav .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: rgba(243, 237, 228, 0.9);
+      text-decoration: none;
+      text-shadow: 0 1px 10px rgba(8, 20, 28, 0.5);
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.2s ease, text-shadow 0.28s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.24s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-bar.scrolled nav .logo,
+    .nav-bar.scrolled .nav-links a {
+      text-shadow: none;
+    }
+
+    .nav-bar.scrolled .nav-links a {
+      color: var(--muted);
+    }
+
+    .nav-bar.scrolled .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.94rem;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: background-color 0.24s ease, border-color 0.24s ease, color 0.24s ease, transform 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn.primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(224, 168, 71, 0.32);
+    }
+
+    .btn.outline {
+      background: rgba(15, 28, 36, 0.28);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-color: rgba(243, 237, 228, 0.8);
+      color: var(--text);
+    }
+
+    .btn.outline:hover {
+      border-color: var(--accent);
+      background: rgba(15, 28, 36, 0.56);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .btn.full {
+      width: 100%;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 100svh;
+      padding: 112px 0 64px;
+      display: flex;
+      align-items: center;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(180deg, rgba(15, 28, 36, 0) 64%, rgba(15, 28, 36, 0.62) 84%, var(--bg) 100%),
+        linear-gradient(180deg, rgba(8, 20, 28, 0.35) 0%, rgba(8, 20, 28, 0.85) 100%),
+        url("images/hero-mountains.jpg");
+      background-size: cover;
+      background-position: center 40%;
+      background-repeat: no-repeat;
+    }
+
+    .hero-inner {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    .hero-copy {
+      max-width: 680px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(15, 28, 36, 0.55);
+      border: 1px solid rgba(243, 237, 228, 0.2);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    .hero-badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent2);
+      box-shadow: 0 0 10px var(--accent2);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.15rem, 5.6vw, 3.85rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+      text-shadow: 0 4px 20px rgba(8, 20, 28, 0.55);
+    }
+
+    .hero p {
+      color: rgba(243, 237, 228, 0.92);
+      font-size: clamp(1rem, 1.8vw, 1.16rem);
+      line-height: 1.65;
+      max-width: 34em;
+      margin-bottom: 28px;
+      text-shadow: 0 2px 12px rgba(8, 20, 28, 0.5);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 680px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(243, 237, 228, 0.18);
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .hero-stat span {
+      font-size: 0.82rem;
+      color: rgba(243, 237, 228, 0.78);
+    }
+
+    /* Section System */
+    section {
+      padding: 84px 0 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px 24px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent2);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-top: 8px;
+      max-width: 44em;
+    }
+
+    .grid {
+      display: grid;
+      gap: 22px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* Destinations Carousel */
+    .dest-section {
+      position: relative;
+      overflow: hidden;
+      padding: 80px 0 42px;
+    }
+
+    .dest-bg {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .dest-bg span {
+      background-size: cover;
+      background-position: center;
+      filter: saturate(0.92);
+    }
+
+    .dest-bg span:nth-child(1) {
+      background-image: url("images/uttarakhand-rishikesh.jpg");
+    }
+
+    .dest-bg span:nth-child(2) {
+      background-image: url("images/himachal-valley.jpg");
+    }
+
+    .dest-bg span:nth-child(3) {
+      background-image: url("images/punjab-amritsar.jpg");
+    }
+
+    .dest-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(15, 28, 36, 0.38) 0%, rgba(15, 28, 36, 0) 12%, rgba(15, 28, 36, 0) 29%, rgba(15, 28, 36, 0.58) 33.3%, rgba(15, 28, 36, 0) 38%, rgba(15, 28, 36, 0) 62%, rgba(15, 28, 36, 0.58) 66.6%, rgba(15, 28, 36, 0) 71%, rgba(15, 28, 36, 0) 88%, rgba(15, 28, 36, 0.38) 100%),
+        linear-gradient(180deg, var(--bg) 0%, rgba(15, 28, 36, 0.74) 18%, rgba(15, 28, 36, 0.74) 82%, var(--bg) 100%);
+    }
+
+    .dest-section-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .dest-wrap {
+      position: relative;
+    }
+
+    .dest-track {
+      display: flex;
+      gap: 24px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 8px 2px 18px;
+    }
+
+    .dest-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .dest {
+      position: relative;
+      overflow: hidden;
+      flex: 0 0 400px;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      border-radius: var(--radius-lg);
+      min-height: 500px;
+      padding: 28px;
+      background-color: var(--surface);
+      background-size: cover;
+      background-position: center;
+      border: 1px solid rgba(243, 237, 228, 0.12);
+      box-shadow: var(--shadow-sm);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      text-decoration: none;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .dest::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: linear-gradient(180deg, rgba(15, 28, 36, 0.14) 0%, rgba(15, 28, 36, 0.38) 45%, rgba(11, 21, 28, 0.92) 100%);
+      transition: opacity 0.28s ease;
+    }
+
+    .dest > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .dest:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(224, 168, 71, 0.48);
+    }
+
+    .dest-meta {
+      align-self: flex-start;
+      margin-bottom: auto;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(15, 28, 36, 0.68);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(243, 237, 228, 0.16);
+      color: var(--text);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .dest-meta.intl {
+      background: rgba(43, 179, 163, 0.22);
+      border-color: rgba(43, 179, 163, 0.45);
+      color: #82e6da;
+    }
+
+    .dest h3 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      line-height: 1.12;
+      color: var(--text);
+    }
+
+    .dest span {
+      font-size: 1.06rem;
+      font-weight: 500;
+      line-height: 1.45;
+      color: rgba(243, 237, 228, 0.85);
+    }
+
+    /* Destination backdrops: real photos + bespoke atmospheric palettes */
+    .d1 {
+      background-image: url("images/rajasthan-udaipur.jpg");
+    }
+
+    .d2 {
+      background-image: url("images/kerala-backwaters.jpg");
+    }
+
+    .d3 {
+      background-image: radial-gradient(circle at 80% 20%, rgba(224, 168, 71, 0.34), transparent 52%), linear-gradient(155deg, #272038 0%, #16262f 60%, #0f1c24 100%);
+    }
+
+    .d4 {
+      background-image: url("images/himachal-valley.jpg");
+    }
+
+    .d5 {
+      background-image: url("images/uttarakhand-rishikesh.jpg");
+    }
+
+    .d6 {
+      background-image: radial-gradient(circle at 75% 22%, rgba(212, 151, 70, 0.3), transparent 50%), linear-gradient(155deg, #2a241f 0%, #182933 58%, #0f1c24 100%);
+    }
+
+    .d8 {
+      background-image: url("images/punjab-amritsar.jpg");
+    }
+
+    .d9 {
+      background-image: radial-gradient(circle at 24% 20%, rgba(43, 179, 163, 0.28), transparent 52%), linear-gradient(155deg, #2b2123 0%, #182730 58%, #0f1c24 100%);
+    }
+
+    .d7 {
+      background-image: url("images/hero-mountains.jpg");
+      background-position: center 35%;
+    }
+
+    /* Carousel Arrows */
+    .dest-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(calc(-50% + 10px)) scale(0.84);
+      z-index: 3;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(243, 237, 228, 0.2);
+      background: rgba(15, 28, 36, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      box-shadow: 0 8px 22px rgba(4, 10, 14, 0.42), inset 0 1px 0 rgba(243, 237, 228, 0.12);
+      transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, color 0.28s ease;
+    }
+
+    .dest-wrap:hover .dest-nav:not(:disabled),
+    .dest-wrap:focus-within .dest-nav:not(:disabled) {
+      opacity: 1;
+      transform: translateY(-50%) scale(1);
+      pointer-events: auto;
+    }
+
+    .dest-wrap:hover .dest-nav:disabled,
+    .dest-wrap:focus-within .dest-nav:disabled {
+      opacity: 0.3;
+      transform: translateY(-50%) scale(1);
+      pointer-events: none;
+    }
+
+    .dest-nav svg {
+      overflow: visible;
+    }
+
+    .dest-nav .dest-chev,
+    .dest-nav .dest-trail {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, stroke 0.28s ease, stroke-dashoffset 0.32s ease;
+    }
+
+    .dest-nav .dest-trail {
+      opacity: 0.42;
+      stroke-dashoffset: 0;
+    }
+
+    .dest-nav:hover:not(:disabled),
+    .dest-nav:focus-visible:not(:disabled) {
+      opacity: 1;
+      pointer-events: auto;
+      background: var(--surface);
+      border-color: rgba(224, 168, 71, 0.82);
+      color: var(--text);
+      outline: none;
+      box-shadow: 0 10px 24px rgba(4, 10, 14, 0.5), 0 0 16px rgba(224, 168, 71, 0.38), 0 0 0 1px rgba(224, 168, 71, 0.25);
+    }
+
+    .dest-nav.prev {
+      left: 12px;
+    }
+
+    .dest-nav.next {
+      right: 12px;
+    }
+
+    .dest-nav.prev:hover:not(:disabled),
+    .dest-nav.prev:focus-visible:not(:disabled) {
+      transform: translate(-4px, calc(-50% - 2px)) scale(1.1);
+    }
+
+    .dest-nav.next:hover:not(:disabled),
+    .dest-nav.next:focus-visible:not(:disabled) {
+      transform: translate(4px, calc(-50% - 2px)) scale(1.1);
+    }
+
+    .dest-nav:hover:not(:disabled) .dest-trail,
+    .dest-nav:focus-visible:not(:disabled) .dest-trail {
+      opacity: 1;
+      stroke: var(--accent);
+      stroke-dashoffset: -5;
+    }
+
+    .dest-nav.prev:hover:not(:disabled) .dest-chev,
+    .dest-nav.prev:focus-visible:not(:disabled) .dest-chev {
+      transform: translateX(-2px);
+      stroke: var(--accent);
+    }
+
+    .dest-nav.next:hover:not(:disabled) .dest-chev,
+    .dest-nav.next:focus-visible:not(:disabled) .dest-chev {
+      transform: translateX(2px);
+      stroke: var(--accent);
+    }
+
+    .dest-nav:active:not(:disabled) {
+      transform: translateY(-50%) scale(0.96);
+    }
+
+    /* Cards (Itineraries, Services, Gear, Quotes) */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--line-strong);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card.featured {
+      border-color: rgba(224, 168, 71, 0.42);
+      background: linear-gradient(180deg, rgba(224, 168, 71, 0.06) 0%, var(--surface) 45%);
+    }
+
+    .card h3 {
+      font-size: 1.28rem;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .tag {
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(43, 179, 163, 0.14);
+      color: var(--accent2);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 14px;
+    }
+
+    .tag.gold {
+      background: rgba(224, 168, 71, 0.14);
+      color: var(--accent);
+    }
+
+    .price {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 1.55rem;
+      color: var(--accent);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .price small {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .service-num {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent2);
+      opacity: 0.9;
+      margin-bottom: 12px;
+      line-height: 1;
+    }
+
+    .icon-chip {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      color: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    /* About / Creator Portfolio */
+    .about-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 34px;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .about-photo {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 3 / 4;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+    }
+
+    .about-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    .about-caption {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(15, 28, 36, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(243, 237, 228, 0.14);
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+
+    .about-body h2 {
+      margin-bottom: 14px;
+    }
+
+    .about-body p {
+      color: var(--muted);
+      margin-bottom: 16px;
+      font-size: 0.98rem;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 22px 0 24px;
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .about-stats strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+
+    .about-stats span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Stories & Field Notes */
+    .stories-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .story-feature {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.24s ease, border-color 0.24s ease;
+    }
+
+    .story-feature:hover {
+      transform: translateY(-3px);
+      border-color: var(--line-strong);
+    }
+
+    .story-feature-img {
+      height: 240px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .story-feature-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+      display: block;
+    }
+
+    .story-feature-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .story-feature-body h3 {
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+    }
+
+    .story-feature-body p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .story-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .post-list {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 8px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .post {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .post:last-child {
+      border-bottom: 0;
+    }
+
+    .post small {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent2);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+
+    .post h3 {
+      font-size: 1.18rem;
+      line-height: 1.3;
+      margin-bottom: 5px;
+    }
+
+    .post p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .post time {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      padding-top: 4px;
+    }
+
+    /* Quotes / Memories */
+    .quote {
+      position: relative;
+      padding-top: 30px;
+    }
+
+    .quote-mark {
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      line-height: 0.8;
+      color: var(--accent);
+      opacity: 0.75;
+      margin-bottom: 10px;
+    }
+
+    .quote-text {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.12rem;
+      line-height: 1.55;
+      color: var(--text);
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .quote b {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent2);
+    }
+
+    /* Newsletter */
+    .news {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 0%, rgba(43, 179, 163, 0.12), transparent 62%), var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 46px 32px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .news h2 {
+      margin-bottom: 10px;
+    }
+
+    .news p {
+      color: var(--muted);
+      max-width: 34em;
+      margin: 0 auto 24px;
+    }
+
+    .news .row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .news input {
+      padding: 13px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      min-width: 260px;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .news input::placeholder {
+      color: var(--muted);
+    }
+
+    .news input:focus {
+      outline: none;
+      border-color: var(--accent2);
+      box-shadow: 0 0 0 3px rgba(43, 179, 163, 0.18);
+    }
+
+    #thanks {
+      display: none;
+      margin-top: 16px;
+      color: var(--accent2);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 84px;
+      padding: 36px 0 48px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px 24px;
+      margin-bottom: 18px;
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .footer-brand span {
+      color: var(--accent);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent2);
+    }
+
+    .footer-note {
+      color: rgba(169, 184, 189, 0.78);
+      font-size: 0.8rem;
+      line-height: 1.6;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .about-card {
+        grid-template-columns: 260px minmax(0, 1fr);
+        gap: 26px;
+      }
+
+      .stories-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .dest {
+        flex: 0 0 calc((100% - 24px) / 2);
+        min-height: 440px;
+      }
+    }
+
+    @media (hover: none),
+    (pointer: coarse),
+    (max-width: 640px) {
+      .dest-nav {
+        width: 38px;
+        height: 38px;
+        opacity: 0.92;
+        transform: translateY(-50%) scale(1);
+        pointer-events: auto;
+      }
+
+      .dest-nav:disabled {
+        opacity: 0.28;
+        pointer-events: none;
+      }
+
+      .dest-nav.prev {
+        left: 6px;
+      }
+
+      .dest-nav.next {
+        right: 6px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .about-card {
+        grid-template-columns: 1fr;
+        padding: 22px;
+      }
+
+      .about-photo {
+        max-width: 360px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      nav {
+        padding: 14px 0;
+      }
+
+      .nav-links {
+        gap: 6px 14px;
+      }
+
+      .hero {
+        padding: 112px 0 56px;
+      }
+
+      .hero-meta {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      section {
+        padding: 64px 0 0;
+      }
+
+      .dest-section {
+        padding: 64px 0 32px;
+      }
+
+      .dest-bg {
+        grid-template-columns: 1fr;
+      }
+
+      .dest-bg span:nth-child(2),
+      .dest-bg span:nth-child(3) {
+        display: none;
+      }
+
+      .dest {
+        flex: 0 0 84%;
+        min-height: 410px;
+        padding: 24px;
+      }
+
+      .dest h3 {
+        font-size: 1.75rem;
+      }
+
+      .dest span {
+        font-size: 1rem;
+      }
+
+      .news {
+        padding: 32px 20px;
+      }
+
+      .news input {
+        min-width: 0;
+        width: 100%;
+      }
+
+      .news .btn {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-actions .btn {
+        text-align: center;
+      }
+
+      .about-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dest-track {
+        scroll-behavior: auto;
+      }
+
+      .dest,
+      .dest-nav,
+      .dest-nav .dest-chev,
+      .dest-nav .dest-trail,
+      .card,
+      .btn,
+      .story-feature {
+        transition: none;
+      }
+
+      .dest-nav,
+      .dest-wrap:hover .dest-nav:not(:disabled),
+      .dest-wrap:focus-within .dest-nav:not(:disabled),
+      .dest-nav.prev:hover:not(:disabled),
+      .dest-nav.next:hover:not(:disabled) {
+        transform: translateY(-50%) scale(1);
+      }
+
+      .dest:hover,
+      .card:hover,
+      .story-feature:hover,
+      .btn:hover,
+      .dest-nav.prev:hover:not(:disabled) .dest-chev,
+      .dest-nav.next:hover:not(:disabled) .dest-chev {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="nav-bar" id="nav-bar">
+    <div class="wrap">
+      <nav>
+        <a class="logo" href="#top">Noor<span>safar</span></a>
+        <div class="nav-links">
+          <a href="#destinations">Destinations</a>
+          <a href="#itineraries">Itineraries</a>
+          <a href="#services">Plan my trip</a>
+          <a href="#stories">Stories</a>
+          <a href="#about">About</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <header class="hero" id="top">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <div class="hero-badge">Noorsafar · Light of the Journey</div>
+        <h1>Solo travel across India, on a budget, one plate at a time.</h1>
+        <p>Local experiences, street food trails and honest costs, so you can make beautiful memories without emptying your wallet.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#itineraries">Get an itinerary</a>
+          <a class="btn outline" href="#services">Plan my trip</a>
+        </div>
+      </div>
+
+      <div class="hero-meta" aria-label="Travel portfolio highlights">
+        <div class="hero-stat">
+          <strong>9 Regions</strong>
+          <span>India &amp; Nepal field-tested trails</span>
+        </div>
+        <div class="hero-stat">
+          <strong>₹1,500 / day</strong>
+          <span>Real solo budgets &amp; local food</span>
+        </div>
+        <div class="hero-stat">
+          <strong>1-on-1 Plans</strong>
+          <span>Custom routes &amp; vetted stays</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="destinations" class="dest-section">
+    <div class="dest-bg" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="wrap dest-section-inner">
+      <div class="section-head">
+        <div>
+          <div class="label">Where to next</div>
+          <h2>Destinations &amp; food trails</h2>
+          <p class="sub">Tried, tested and priced for solo travelers.</p>
+        </div>
+      </div>
+      <div class="dest-wrap">
+        <button type="button" class="dest-nav prev" id="dest-prev" aria-label="Previous destinations">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path class="dest-trail" d="M20 12H12.5" stroke-dasharray="1.5 3.2" />
+            <path class="dest-chev" d="M13 6.5L7.5 12L13 17.5" />
+          </svg>
+        </button>
+        <div class="dest-track" id="dest-track" tabindex="0" aria-label="Featured destinations">
+          <a class="dest d1" href="#itineraries">
+            <small class="dest-meta">Heritage &amp; Desert</small>
+            <h3>Rajasthan</h3>
+            <span>Dal baati, havelis, desert nights</span>
+          </a>
+          <a class="dest d2" href="#itineraries">
+            <small class="dest-meta">Slow Travel</small>
+            <h3>Kerala</h3>
+            <span>Backwaters, appam, toddy shops</span>
+          </a>
+          <a class="dest d3" href="#stories">
+            <small class="dest-meta">Spiritual Ghats</small>
+            <h3>Varanasi</h3>
+            <span>Ghats, kachori, lassi galis</span>
+          </a>
+          <a class="dest d4" href="#stories">
+            <small class="dest-meta">Mountain Trails</small>
+            <h3>Himachal</h3>
+            <span>Hostels, treks, siddu &amp; chai</span>
+          </a>
+          <a class="dest d5" href="#services">
+            <small class="dest-meta">River &amp; Ashrams</small>
+            <h3>Uttarakhand</h3>
+            <span>Ganga aarti, trails, Garhwali thali</span>
+          </a>
+          <a class="dest d6" href="#services">
+            <small class="dest-meta">Foothills &amp; Shrines</small>
+            <h3>Jammu</h3>
+            <span>Rajma chawal, kaladi kulcha, temples</span>
+          </a>
+          <a class="dest d8" href="#services">
+            <small class="dest-meta">Culture &amp; Langar</small>
+            <h3>Punjab</h3>
+            <span>Golden Temple, langar, lassi &amp; kulchas</span>
+          </a>
+          <a class="dest d9" href="#services">
+            <small class="dest-meta">Street Food Capital</small>
+            <h3>Delhi</h3>
+            <span>Old Delhi chaat, monuments, metro trails</span>
+          </a>
+          <a class="dest d7" href="#services">
+            <small class="dest-meta intl">International</small>
+            <h3>Nepal</h3>
+            <span>Kathmandu, Pokhara, momos &amp; thukpa</span>
+          </a>
+        </div>
+        <button type="button" class="dest-nav next" id="dest-next" aria-label="Next destinations">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path class="dest-trail" d="M4 12H11.5" stroke-dasharray="1.5 3.2" />
+            <path class="dest-chev" d="M11 6.5L16.5 12L11 17.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+
+    <section id="itineraries">
+      <div class="section-head">
+        <div>
+          <div class="label">Ready to go</div>
+          <h2>Itineraries you can buy</h2>
+          <p class="sub">Day-by-day PDFs with maps, costs, stays, food stops and safety tips.</p>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="tag gold">Bestseller</div>
+          <h3>7 Days Rajasthan Solo</h3>
+          <p>Jaipur, Jodhpur, Jaisalmer under budget, with local food stops.</p>
+          <div class="price">₹299 <small>PDF</small></div>
+          <a class="btn primary full" href="#services">Buy now</a>
+        </div>
+        <div class="card">
+          <div class="tag">New</div>
+          <h3>Kerala Food &amp; Backwaters</h3>
+          <p>5 days of homestays, village meals and slow travel.</p>
+          <div class="price">₹199 <small>PDF</small></div>
+          <a class="btn primary full" href="#services">Buy now</a>
+        </div>
+        <div class="card featured">
+          <div class="tag gold">Bundle</div>
+          <h3>India Solo Starter Pack</h3>
+          <p>3 itineraries, packing list and a safety checklist.</p>
+          <div class="price">₹599 <small>save 30%</small></div>
+          <a class="btn primary full" href="#services">Buy now</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="section-head">
+        <div>
+          <div class="label">Work with me</div>
+          <h2>Trip planning services</h2>
+          <p class="sub">Tell me your dates and budget. I’ll design the trip around you.</p>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="service-num">01</div>
+          <h3>Custom Itinerary</h3>
+          <p>A personal day-by-day plan with stays, transport and food picks.</p>
+          <div class="price">from ₹1,499</div>
+          <a class="btn primary full" href="#newsletter">Enquire</a>
+        </div>
+        <div class="card">
+          <div class="service-num">02</div>
+          <h3>30-Min Planning Call</h3>
+          <p>Get answers, route ideas and budget advice on a video call.</p>
+          <div class="price">₹599</div>
+          <a class="btn primary full" href="#newsletter">Book a call</a>
+        </div>
+        <div class="card">
+          <div class="service-num">03</div>
+          <h3>Local Experiences</h3>
+          <p>Cooking classes, market walks and hidden spots with trusted locals.</p>
+          <div class="price">on request</div>
+          <a class="btn primary full" href="#newsletter">Ask me</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="gear">
+      <div class="section-head">
+        <div>
+          <div class="label">Picks I use</div>
+          <h2>Gear &amp; stays I recommend</h2>
+          <p class="sub">Affiliate links: I earn a small commission at no extra cost to you.</p>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="icon-chip" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5L12 3l9 7.5" />
+              <path d="M5 9.5V20h14V9.5" />
+              <path d="M9.5 20v-6h5v6" />
+            </svg>
+          </div>
+          <div class="tag">Hostels</div>
+          <h3>Best budget hostels in India</h3>
+          <p>My go-to places for meeting other solo travelers.</p>
+          <a class="btn primary full" href="#destinations">View picks</a>
+        </div>
+        <div class="card">
+          <div class="icon-chip" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 6V5a3 3 0 0 1 6 0v1" />
+              <rect x="5" y="6" width="14" height="15" rx="4" />
+              <path d="M8 12h8" />
+            </svg>
+          </div>
+          <div class="tag">Gear</div>
+          <h3>My 40L solo backpack</h3>
+          <p>Lightweight, carry-on friendly and tough on Indian trains.</p>
+          <a class="btn primary full" href="#about">See on store</a>
+        </div>
+        <div class="card">
+          <div class="icon-chip" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="3" width="16" height="15" rx="3" />
+              <path d="M4 11h16" />
+              <path d="M8 21l2-3" />
+              <path d="M16 21l-2-3" />
+            </svg>
+          </div>
+          <div class="tag">Booking</div>
+          <h3>Trains, buses &amp; flights</h3>
+          <p>Where I find the cheapest tickets, every time.</p>
+          <a class="btn primary full" href="#itineraries">Compare fares</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="stories">
+      <div class="section-head">
+        <div>
+          <div class="label">Latest</div>
+          <h2>Stories &amp; guides</h2>
+          <p class="sub">Dispatches from sleeper trains, mountain valleys, and neighborhood food stalls.</p>
+        </div>
+      </div>
+      <div class="stories-layout">
+        <article class="story-feature">
+          <div class="story-feature-img">
+            <img src="images/pexels-raghav-kalia-181572141-13908498.jpg" alt="Traditional Himachal festival procession with ornate palanquin and crowds" loading="lazy">
+          </div>
+          <div class="story-feature-body">
+            <div class="tag">Culture</div>
+            <h3>Himachal Local Culture</h3>
+            <p>Walking alongside valley devta processions, brass bands, and community feasts in the Himalayan foothills—without a tourist bus in sight.</p>
+            <div class="story-meta">
+              <span>Field Story · Kullu &amp; Seraj</span>
+              <time>Nov 2026</time>
+            </div>
+          </div>
+        </article>
+
+        <div class="post-list">
+          <div class="post">
+            <div>
+              <small>Budget</small>
+              <h3>Rajasthan for ₹1,500 a Day: Real Costs</h3>
+              <p>Where every rupee went, including the mistakes.</p>
+            </div>
+            <time>Nov 2026</time>
+          </div>
+          <div class="post">
+            <div>
+              <small>Solo</small>
+              <h3>Is India Safe for Solo Women? My Honest Tips</h3>
+              <p>What I do, what I avoid and what I wish I’d known.</p>
+            </div>
+            <time>Oct 2026</time>
+          </div>
+          <div class="post">
+            <div>
+              <small>Food</small>
+              <h3>10 Street Foods in Varanasi You Can’t Skip</h3>
+              <p>Where to find them and what they cost.</p>
+            </div>
+            <time>Sep 2026</time>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="about-card">
+        <div class="about-photo">
+          <img src="images/about-portrait.jpg" alt="Noorsafar traveler portrait wearing a traditional Himachali cap and shawl" loading="lazy">
+          <div class="about-caption">On the trail · Himachal Pradesh</div>
+        </div>
+        <div class="about-body">
+          <div class="label">About the traveler</div>
+          <h2>Behind Noorsafar</h2>
+          <p>Noorsafar—<em>Light of the Journey</em>—started as a personal notebook of overnight train tickets, hostel bunk conversations, and the best ₹40 street meals across India.</p>
+          <p>Every destination card, PDF itinerary, and planning call on this site comes from traveling solo on a real budget—sharing honest rupees spent, safe neighborhoods, and local kitchens worth detouring for.</p>
+          <div class="about-stats">
+            <div>
+              <strong>9+ Regions</strong>
+              <span>From Kerala to Nepal</span>
+            </div>
+            <div>
+              <strong>100% Tested</strong>
+              <span>Every route &amp; food stop</span>
+            </div>
+            <div>
+              <strong>Budget First</strong>
+              <span>Transparent daily costs</span>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <a class="btn primary" href="#services">Plan a trip with me</a>
+            <a class="btn outline" href="https://instagram.com/noorsafar.india" target="_blank" rel="noopener noreferrer">@noorsafar.india</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="memories">
+      <div class="section-head">
+        <div>
+          <div class="label">Memories</div>
+          <h2>Moments worth the journey</h2>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card quote">
+          <div class="quote-mark" aria-hidden="true">“</div>
+          <p class="quote-text">Sunrise chai on the ghats with a stranger who became a friend.</p>
+          <b>Varanasi</b>
+        </div>
+        <div class="card quote">
+          <div class="quote-mark" aria-hidden="true">“</div>
+          <p class="quote-text">A grandmother taught me her thali recipe in a tiny kitchen.</p>
+          <b>Kerala</b>
+        </div>
+        <div class="card quote">
+          <div class="quote-mark" aria-hidden="true">“</div>
+          <p class="quote-text">Stars so bright I forgot my phone existed.</p>
+          <b>Jaisalmer</b>
+        </div>
+      </div>
+    </section>
+
+    <!-- Optional AdSense / Sponsor slot -->
+
+    <section id="newsletter">
+      <div class="news">
+        <div class="label">Weekly dispatch</div>
+        <h2>Get one budget trip idea a week</h2>
+        <p>Join the newsletter and get a free “Solo Travel Packing List” PDF.</p>
+        <div class="row">
+          <input id="email" type="email" placeholder="you@example.com" aria-label="Email address">
+          <button class="btn primary" id="go" type="button">Subscribe</button>
+        </div>
+        <div id="thanks">Thanks! (Demo only. Connect an email service to make this live.)</div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">Noor<span>safar</span> · Light of the Journey</div>
+        <div class="footer-links">
+          <a href="#destinations">Destinations</a>
+          <a href="#itineraries">Itineraries</a>
+          <a href="#services">Services</a>
+          <a href="#stories">Stories</a>
+          <a href="#about">About</a>
+          <a href="https://instagram.com/noorsafar.india" style="color:var(--accent2)" target="_blank" rel="noopener noreferrer">@noorsafar.india</a>
+        </div>
+      </div>
+      <div class="footer-note">
+        © 2026 Noorsafar · About · Contact · Privacy · Terms<br>
+        Disclosure: some links are affiliate links, and I may earn a commission if you buy through them. Sponsored content is always labeled.
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var navBar = document.getElementById('nav-bar');
+      if (!navBar) { return; }
+      function onScroll() { navBar.classList.toggle('scrolled', window.scrollY > 24); }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+    (function () {
+      var go = document.getElementById('go');
+      var email = document.getElementById('email');
+      var thanks = document.getElementById('thanks');
+      if (!go || !email || !thanks) { return; }
+      go.addEventListener('click', function () {
+        var val = email.value.trim();
+        if (val.indexOf('@') > 0 && val.indexOf('.', val.indexOf('@')) > 0) {
+          thanks.style.color = 'var(--accent2)';
+          thanks.textContent = 'Thanks! (Demo only. Connect an email service to make this live.)';
+          thanks.style.display = 'block';
+        } else {
+          thanks.style.color = 'var(--accent)';
+          thanks.textContent = 'Please enter a valid email address.';
+          thanks.style.display = 'block';
+          email.focus();
+        }
+      });
+    })();
+    (function () {
+      var track = document.getElementById('dest-track');
+      var prev = document.getElementById('dest-prev');
+      var next = document.getElementById('dest-next');
+      if (!track || !prev || !next) { return; }
+      function updateArrows() {
+        prev.disabled = track.scrollLeft <= 2;
+        next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+      }
+      function step() {
+        var card = track.querySelector('.dest');
+        if (!card) { return 424; }
+        var styles = window.getComputedStyle(track);
+        var gap = parseFloat(styles.columnGap || styles.gap) || 24;
+        return card.getBoundingClientRect().width + gap;
+      }
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      function scrollBehavior() { return reduceMotion && reduceMotion.matches ? 'auto' : 'smooth'; }
+      prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: scrollBehavior() }); });
+      next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: scrollBehavior() }); });
+      track.addEventListener('scroll', updateArrows, { passive: true });
+      window.addEventListener('resize', updateArrows);
+      updateArrows();
+    })();
+  </script>
+</body>
+
+</html>
