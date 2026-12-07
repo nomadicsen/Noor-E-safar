@@ -176,6 +176,42 @@
       color: var(--text);
     }
 
+    .nav-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border-radius: 12px;
+      border: 1px solid rgba(243, 237, 228, 0.22);
+      background: rgba(15, 28, 36, 0.52);
+      color: var(--text);
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-toggle:hover,
+    .nav-toggle:focus-visible {
+      border-color: var(--accent);
+      color: var(--accent);
+      outline: none;
+    }
+
+    .nav-toggle .icon-close {
+      display: none;
+    }
+
+    .nav-bar.menu-open .nav-toggle .icon-menu {
+      display: none;
+    }
+
+    .nav-bar.menu-open .nav-toggle .icon-close {
+      display: block;
+    }
+
     /* Buttons */
     .btn {
       display: inline-flex;
@@ -1117,10 +1153,10 @@
 
     @media (hover: none),
     (pointer: coarse),
-    (max-width: 640px) {
+    (max-width: 768px) {
       .dest-nav {
-        width: 38px;
-        height: 38px;
+        width: 44px;
+        height: 44px;
         opacity: 0.92;
         transform: translateY(-50%) scale(1);
         pointer-events: auto;
@@ -1140,45 +1176,157 @@
       }
     }
 
-    @media (max-width: 720px) {
-      .about-card {
-        grid-template-columns: 1fr;
-        padding: 22px;
+    @media (max-width: 768px) {
+      .nav-toggle {
+        display: inline-flex;
       }
 
-      .about-photo {
-        max-width: 360px;
+      nav {
+        padding: 12px 0;
+      }
+
+      .nav-bar.menu-open {
+        background: rgba(15, 28, 36, 0.96);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom-color: rgba(36, 57, 69, 0.9);
+        box-shadow: 0 14px 36px rgba(4, 10, 14, 0.48);
+      }
+
+      .nav-bar.menu-open nav .logo {
+        text-shadow: none;
+      }
+
+      .nav-links {
+        display: none;
+        flex-basis: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 10px 0 8px;
+        border-top: 1px solid var(--line);
+      }
+
+      .nav-bar.menu-open .nav-links {
+        display: flex;
+      }
+
+      .nav-links a {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        padding: 8px 4px;
+        font-size: 1rem;
+        color: var(--text);
+        text-shadow: none;
+      }
+
+      .nav-links a::after {
+        display: none;
+      }
+
+      .btn {
+        min-height: 44px;
+      }
+
+      .hero {
+        padding: 96px 0 48px;
+        background-image:
+          linear-gradient(180deg, rgba(15, 28, 36, 0) 60%, rgba(15, 28, 36, 0.68) 82%, var(--bg) 100%),
+          linear-gradient(180deg, rgba(8, 20, 28, 0.52) 0%, rgba(8, 20, 28, 0.88) 100%),
+          url("images/hero-mountains.jpg");
+      }
+
+      .hero-inner {
+        gap: 28px;
+      }
+
+      .hero h1 {
+        font-size: clamp(1.75rem, 6.2vw, 2.75rem);
+      }
+
+      .hero p {
+        font-size: 1rem;
+        margin-bottom: 22px;
       }
 
       .grid {
         grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .about-card {
+        grid-template-columns: 1fr;
+        padding: 24px;
+        gap: 24px;
+      }
+
+      .about-photo {
+        width: 100%;
+        max-width: 360px;
+        margin: 0 auto;
+      }
+
+      .news {
+        padding: 34px 22px;
+      }
+
+      .news .row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .news input {
+        min-width: 0;
+        width: 100%;
+        min-height: 48px;
+      }
+
+      .news .btn {
+        width: 100%;
+        min-height: 48px;
+      }
+
+      footer {
+        margin-top: 64px;
+        padding: 30px 0 40px;
+      }
+
+      .footer-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .footer-links {
+        gap: 4px 16px;
+      }
+
+      .footer-links a {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 4px;
       }
     }
 
     @media (max-width: 640px) {
-      nav {
-        padding: 14px 0;
-      }
-
-      .nav-links {
-        gap: 6px 14px;
-      }
-
       .hero {
-        padding: 112px 0 56px;
+        padding: 90px 0 44px;
       }
 
       .hero-meta {
         grid-template-columns: 1fr;
         gap: 10px;
+        padding-top: 18px;
       }
 
       section {
-        padding: 64px 0 0;
+        padding: 60px 0 0;
       }
 
       .dest-section {
-        padding: 64px 0 32px;
+        padding: 60px 0 28px;
       }
 
       .dest-bg {
@@ -1190,31 +1338,22 @@
         display: none;
       }
 
+      .dest-track {
+        gap: 16px;
+      }
+
       .dest {
-        flex: 0 0 84%;
-        min-height: 410px;
+        flex: 0 0 82%;
+        min-height: 360px;
         padding: 24px;
       }
 
       .dest h3 {
-        font-size: 1.75rem;
+        font-size: 1.7rem;
       }
 
       .dest span {
-        font-size: 1rem;
-      }
-
-      .news {
-        padding: 32px 20px;
-      }
-
-      .news input {
-        min-width: 0;
-        width: 100%;
-      }
-
-      .news .btn {
-        width: 100%;
+        font-size: 0.98rem;
       }
     }
 
@@ -1225,11 +1364,55 @@
       }
 
       .hero-actions .btn {
+        width: 100%;
         text-align: center;
+      }
+
+      .story-feature-img {
+        height: 200px;
+      }
+
+      .post {
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .post time {
+        padding-top: 0;
       }
 
       .about-stats {
         grid-template-columns: 1fr;
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .wrap {
+        padding: 0 16px;
+      }
+
+      .hero h1 {
+        font-size: 1.68rem;
+      }
+
+      .hero-badge {
+        font-size: 0.68rem;
+        letter-spacing: 0.12em;
+        padding: 5px 11px;
+      }
+
+      .dest {
+        flex: 0 0 82%;
+        min-height: 330px;
+        padding: 20px;
+      }
+
+      .card,
+      .post-list,
+      .story-feature-body {
+        padding-left: 18px;
+        padding-right: 18px;
       }
     }
 
@@ -1273,7 +1456,18 @@
     <div class="wrap">
       <nav>
         <a class="logo" href="#top">Noor<span>safar</span></a>
-        <div class="nav-links">
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+          <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+          <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+        <div class="nav-links" id="nav-links">
           <a href="#destinations">Destinations</a>
           <a href="#itineraries">Itineraries</a>
           <a href="#services">Plan my trip</a>
@@ -1656,10 +1850,32 @@
   <script>
     (function () {
       var navBar = document.getElementById('nav-bar');
+      var navToggle = document.getElementById('nav-toggle');
+      var navLinks = document.getElementById('nav-links');
       if (!navBar) { return; }
       function onScroll() { navBar.classList.toggle('scrolled', window.scrollY > 24); }
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
+      if (!navToggle || !navLinks) { return; }
+      function setMenu(open) {
+        navBar.classList.toggle('menu-open', open);
+        navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      navToggle.addEventListener('click', function () {
+        setMenu(!navBar.classList.contains('menu-open'));
+      });
+      navLinks.addEventListener('click', function (e) {
+        if (e.target.closest('a')) { setMenu(false); }
+      });
+      document.addEventListener('click', function (e) {
+        if (navBar.classList.contains('menu-open') && !navBar.contains(e.target)) { setMenu(false); }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && navBar.classList.contains('menu-open')) { setMenu(false); navToggle.focus(); }
+      });
+      window.addEventListener('resize', function () {
+        if (window.innerWidth > 768 && navBar.classList.contains('menu-open')) { setMenu(false); }
+      });
     })();
     (function () {
       var go = document.getElementById('go');
