@@ -592,6 +592,10 @@
       background-position: center 35%;
     }
 
+    .d10 {
+      background-image: url("images/kashmir-dal-lake.jpg");
+    }
+
     /* Carousel Arrows */
     .dest-nav {
       position: absolute;
@@ -717,6 +721,138 @@
     .card.featured {
       border-color: rgba(224, 168, 71, 0.42);
       background: linear-gradient(180deg, rgba(224, 168, 71, 0.06) 0%, var(--surface) 45%);
+    }
+
+    /* Itineraries Section */
+    .itineraries-section {
+      position: relative;
+      overflow: hidden;
+      padding: 84px 0 76px;
+    }
+
+    .itineraries-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(180deg, var(--bg) 0%, rgba(15, 28, 36, 0.80) 18%, rgba(15, 28, 36, 0.80) 82%, var(--bg) 100%),
+        url("images/Itineraries-you-can-buy-bg-jpg.jpg");
+      background-size: cover;
+      background-position: center 45%;
+      background-repeat: no-repeat;
+    }
+
+    .itineraries-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .itineraries-track .card {
+      flex: 0 0 360px;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+
+    .itineraries-section .card {
+      background: rgba(22, 38, 47, 0.90);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-color: rgba(243, 237, 228, 0.16);
+      box-shadow: 0 12px 32px rgba(4, 10, 14, 0.38);
+    }
+
+    .itineraries-section .card:hover {
+      border-color: rgba(243, 237, 228, 0.28);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .itineraries-section .card.featured {
+      background: linear-gradient(180deg, rgba(224, 168, 71, 0.10) 0%, rgba(22, 38, 47, 0.92) 48%);
+      border-color: rgba(224, 168, 71, 0.48);
+    }
+
+    .itineraries-section .card.featured:hover {
+      border-color: rgba(224, 168, 71, 0.72);
+    }
+
+    /* Trip Planning Services Section */
+    .services-section {
+      position: relative;
+      overflow: hidden;
+      padding: 84px 0 76px;
+    }
+
+    .services-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(180deg, var(--bg) 0%, rgba(15, 28, 36, 0.82) 18%, rgba(15, 28, 36, 0.82) 82%, var(--bg) 100%),
+        url("images/trip-planning-bg.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .services-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .services-section .card {
+      background: rgba(22, 38, 47, 0.90);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-color: rgba(243, 237, 228, 0.16);
+      box-shadow: 0 12px 32px rgba(4, 10, 14, 0.38);
+    }
+
+    .services-section .card:hover {
+      border-color: rgba(243, 237, 228, 0.28);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Gear & Stays Section */
+    .gear-section {
+      position: relative;
+      overflow: hidden;
+      padding: 84px 0 76px;
+    }
+
+    .gear-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(180deg, var(--bg) 0%, rgba(15, 28, 36, 0.82) 18%, rgba(15, 28, 36, 0.82) 82%, var(--bg) 100%),
+        url("images/gear-stays-bg.jpg");
+      background-size: cover;
+      background-position: center 35%;
+      background-repeat: no-repeat;
+    }
+
+    .gear-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .gear-section .card {
+      background: rgba(22, 38, 47, 0.90);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-color: rgba(243, 237, 228, 0.16);
+      box-shadow: 0 12px 32px rgba(4, 10, 14, 0.38);
+    }
+
+    .gear-section .card:hover {
+      border-color: rgba(243, 237, 228, 0.28);
+      box-shadow: var(--shadow-lg);
     }
 
     .card h3 {
@@ -1152,6 +1288,10 @@
         flex: 0 0 calc((100% - 24px) / 2);
         min-height: 440px;
       }
+
+      .itineraries-track .card {
+        flex: 0 0 calc((100% - 24px) / 2);
+      }
     }
 
     @media (hover: none),
@@ -1341,8 +1481,24 @@
         display: none;
       }
 
+      .itineraries-section {
+        padding: 60px 0 56px;
+      }
+
+      .services-section {
+        padding: 60px 0 56px;
+      }
+
+      .gear-section {
+        padding: 60px 0 56px;
+      }
+
       .dest-track {
         gap: 16px;
+      }
+
+      .itineraries-track .card {
+        flex: 0 0 82%;
       }
 
       .dest {
@@ -1499,7 +1655,7 @@
 
       <div class="hero-meta" aria-label="Travel portfolio highlights">
         <div class="hero-stat">
-          <strong>9 Regions</strong>
+          <strong>10 Regions</strong>
           <span>India &amp; Nepal field-tested trails</span>
         </div>
         <div class="hero-stat">
@@ -1573,6 +1729,11 @@
             <h3>Delhi</h3>
             <span>Old Delhi chaat, monuments, metro trails</span>
           </a>
+          <a class="dest d10" href="#services">
+            <small class="dest-meta">Alpine Lakes</small>
+            <h3>Kashmir</h3>
+            <span>Dal Lake shikaras, kahwa &amp; wazwan</span>
+          </a>
           <a class="dest d7" href="#services">
             <small class="dest-meta intl">International</small>
             <h3>Nepal</h3>
@@ -1590,9 +1751,8 @@
     </div>
   </section>
 
-  <div class="wrap">
-
-    <section id="itineraries">
+  <section id="itineraries" class="itineraries-section">
+    <div class="wrap itineraries-inner">
       <div class="section-head">
         <div>
           <div class="label">Ready to go</div>
@@ -1600,32 +1760,57 @@
           <p class="sub">Day-by-day PDFs with maps, costs, stays, food stops and safety tips.</p>
         </div>
       </div>
-      <div class="grid">
-        <div class="card">
-          <div class="tag gold">Bestseller</div>
-          <h3>7 Days Rajasthan Solo</h3>
-          <p>Jaipur, Jodhpur, Jaisalmer under budget, with local food stops.</p>
-          <div class="price">₹299 <small>PDF</small></div>
-          <a class="btn primary full" href="#services">Buy now</a>
+      <div class="dest-wrap">
+        <button type="button" class="dest-nav prev" id="itin-prev" aria-label="Previous itineraries">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path class="dest-trail" d="M20 12H12.5" stroke-dasharray="1.5 3.2" />
+            <path class="dest-chev" d="M13 6.5L7.5 12L13 17.5" />
+          </svg>
+        </button>
+        <div class="dest-track itineraries-track" id="itin-track" tabindex="0" aria-label="Itineraries you can buy">
+          <div class="card">
+            <div class="tag gold">Bestseller</div>
+            <h3>4 Days Solo Varanasi (Banaras)</h3>
+            <p>Ghats, temples, boat rides and street food in Kashi, on a budget.</p>
+            <div class="price">₹299 <small>PDF</small></div>
+            <a class="btn primary full" href="#services">Buy now</a>
+          </div>
+          <div class="card">
+            <div class="tag">New</div>
+            <h3>5 Days Rajasthan Solo</h3>
+            <p>Jaipur, Jodhpur and Jaisalmer in a tighter budget loop, with local food stops.</p>
+            <div class="price">₹249 <small>PDF</small></div>
+            <a class="btn primary full" href="#services">Buy now</a>
+          </div>
+          <div class="card">
+            <div class="tag">New</div>
+            <h3>Kerala Food &amp; Backwaters</h3>
+            <p>5 days of homestays, village meals and slow travel.</p>
+            <div class="price">₹199 <small>PDF</small></div>
+            <a class="btn primary full" href="#services">Buy now</a>
+          </div>
+          <div class="card featured">
+            <div class="tag gold">Bundle</div>
+            <h3>India Solo Starter Pack</h3>
+            <p>3 itineraries, packing list and a safety checklist.</p>
+            <div class="price">₹599 <small>save 20%</small></div>
+            <a class="btn primary full" href="#services">Buy now</a>
+          </div>
         </div>
-        <div class="card">
-          <div class="tag">New</div>
-          <h3>Kerala Food &amp; Backwaters</h3>
-          <p>5 days of homestays, village meals and slow travel.</p>
-          <div class="price">₹199 <small>PDF</small></div>
-          <a class="btn primary full" href="#services">Buy now</a>
-        </div>
-        <div class="card featured">
-          <div class="tag gold">Bundle</div>
-          <h3>India Solo Starter Pack</h3>
-          <p>3 itineraries, packing list and a safety checklist.</p>
-          <div class="price">₹599 <small>save 30%</small></div>
-          <a class="btn primary full" href="#services">Buy now</a>
-        </div>
+        <button type="button" class="dest-nav next" id="itin-next" aria-label="Next itineraries">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path class="dest-trail" d="M4 12H11.5" stroke-dasharray="1.5 3.2" />
+            <path class="dest-chev" d="M11 6.5L16.5 12L11 17.5" />
+          </svg>
+        </button>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="services">
+  <section id="services" class="services-section">
+    <div class="wrap services-inner">
       <div class="section-head">
         <div>
           <div class="label">Work with me</div>
@@ -1638,14 +1823,14 @@
           <div class="service-num">01</div>
           <h3>Custom Itinerary</h3>
           <p>A personal day-by-day plan with stays, transport and food picks.</p>
-          <div class="price">from ₹1,499</div>
+          <div class="price">from ₹999</div>
           <a class="btn primary full" href="#newsletter">Enquire</a>
         </div>
         <div class="card">
           <div class="service-num">02</div>
           <h3>30-Min Planning Call</h3>
           <p>Get answers, route ideas and budget advice on a video call.</p>
-          <div class="price">₹599</div>
+          <div class="price">₹499</div>
           <a class="btn primary full" href="#newsletter">Book a call</a>
         </div>
         <div class="card">
@@ -1656,9 +1841,11 @@
           <a class="btn primary full" href="#newsletter">Ask me</a>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="gear">
+  <section id="gear" class="gear-section">
+    <div class="wrap gear-inner">
       <div class="section-head">
         <div>
           <div class="label">Picks I use</div>
@@ -1711,7 +1898,10 @@
           <a class="btn primary full" href="#itineraries">Compare fares</a>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
+
+  <div class="wrap">
 
     <section id="stories">
       <div class="section-head">
@@ -1784,7 +1974,7 @@
             budget—sharing honest rupees spent, safe neighborhoods, and local kitchens worth detouring for.</p>
           <div class="about-stats">
             <div>
-              <strong>9+ Regions</strong>
+              <strong>10+ Regions</strong>
               <span>From Kerala to Nepal</span>
             </div>
             <div>
@@ -1917,28 +2107,32 @@
       });
     })();
     (function () {
-      var track = document.getElementById('dest-track');
-      var prev = document.getElementById('dest-prev');
-      var next = document.getElementById('dest-next');
-      if (!track || !prev || !next) { return; }
-      function updateArrows() {
-        prev.disabled = track.scrollLeft <= 2;
-        next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
-      }
-      function step() {
-        var card = track.querySelector('.dest');
-        if (!card) { return 424; }
-        var styles = window.getComputedStyle(track);
-        var gap = parseFloat(styles.columnGap || styles.gap) || 24;
-        return card.getBoundingClientRect().width + gap;
-      }
       var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       function scrollBehavior() { return reduceMotion && reduceMotion.matches ? 'auto' : 'smooth'; }
-      prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: scrollBehavior() }); });
-      next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: scrollBehavior() }); });
-      track.addEventListener('scroll', updateArrows, { passive: true });
-      window.addEventListener('resize', updateArrows);
-      updateArrows();
+      function initCarousel(trackId, prevId, nextId, cardSelector) {
+        var track = document.getElementById(trackId);
+        var prev = document.getElementById(prevId);
+        var next = document.getElementById(nextId);
+        if (!track || !prev || !next) { return; }
+        function updateArrows() {
+          prev.disabled = track.scrollLeft <= 2;
+          next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+        }
+        function step() {
+          var card = track.querySelector(cardSelector);
+          if (!card) { return 384; }
+          var styles = window.getComputedStyle(track);
+          var gap = parseFloat(styles.columnGap || styles.gap) || 24;
+          return card.getBoundingClientRect().width + gap;
+        }
+        prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: scrollBehavior() }); });
+        next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: scrollBehavior() }); });
+        track.addEventListener('scroll', updateArrows, { passive: true });
+        window.addEventListener('resize', updateArrows);
+        updateArrows();
+      }
+      initCarousel('dest-track', 'dest-prev', 'dest-next', '.dest');
+      initCarousel('itin-track', 'itin-prev', 'itin-next', '.card');
     })();
   </script>
 </body>
