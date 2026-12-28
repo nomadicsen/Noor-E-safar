@@ -512,10 +512,16 @@
       z-index: 1;
     }
 
-    .dest:hover {
+    .dest:hover,
+    .dest:focus-visible {
       transform: translateY(-5px);
       box-shadow: var(--shadow-lg);
       border-color: rgba(224, 168, 71, 0.48);
+    }
+
+    .dest:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
     }
 
     .dest-meta {
@@ -568,7 +574,7 @@
     }
 
     .d4 {
-      background-image: url("images/himachal-valley.jpg");
+      background-image: url("images/himachal-card.jpg");
     }
 
     .d5 {
@@ -594,6 +600,14 @@
 
     .d10 {
       background-image: url("images/kashmir-dal-lake.jpg");
+    }
+
+    .d11 {
+      background-image: url("images/Destinations-&-food-trails-Mathura-vrindavaan-card.jpg");
+    }
+
+    .d12 {
+      background-image: url("images/spiti-valley-card.jpg");
     }
 
     /* Carousel Arrows */
@@ -1005,6 +1019,45 @@
     }
 
     /* Stories & Field Notes */
+    .stories-section {
+      position: relative;
+      overflow: hidden;
+      padding: 84px 0 76px;
+    }
+
+    .stories-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(180deg, var(--bg) 0%, rgba(15, 28, 36, 0.82) 18%, rgba(15, 28, 36, 0.82) 82%, var(--bg) 100%),
+        url("images/himalya.png.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .stories-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .stories-section .story-feature,
+    .stories-section .post-list {
+      background: rgba(22, 38, 47, 0.90);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-color: rgba(243, 237, 228, 0.16);
+      box-shadow: 0 12px 32px rgba(4, 10, 14, 0.38);
+    }
+
+    .stories-section .story-feature:hover {
+      border-color: rgba(243, 237, 228, 0.28);
+      box-shadow: var(--shadow-lg);
+    }
+
     .stories-layout {
       display: grid;
       grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
@@ -1493,6 +1546,10 @@
         padding: 60px 0 56px;
       }
 
+      .stories-section {
+        padding: 60px 0 56px;
+      }
+
       .dest-track {
         gap: 16px;
       }
@@ -1719,7 +1776,7 @@
             <h3>Jammu</h3>
             <span>Rajma chawal, kaladi kulcha, temples</span>
           </a>
-          <a class="dest d8" href="#services">
+          <a class="dest d8" href="punjab.html">
             <small class="dest-meta">Culture &amp; Langar</small>
             <h3>Punjab</h3>
             <span>Golden Temple, langar, lassi &amp; kulchas</span>
@@ -1733,6 +1790,16 @@
             <small class="dest-meta">Alpine Lakes</small>
             <h3>Kashmir</h3>
             <span>Dal Lake shikaras, kahwa &amp; wazwan</span>
+          </a>
+          <a class="dest d11" href="#services">
+            <small class="dest-meta">Sacred Braj</small>
+            <h3>Mathura,Vrindavaan</h3>
+            <span>Temples, Yamuna ghats, peda &amp; lassi</span>
+          </a>
+          <a class="dest d12" href="#services">
+            <small class="dest-meta">Cold Desert</small>
+            <h3>Spiti Valley</h3>
+            <span>Key Monastery, high passes, thukpa &amp; momos</span>
           </a>
           <a class="dest d7" href="#services">
             <small class="dest-meta intl">International</small>
@@ -1901,9 +1968,8 @@
     </div>
   </section>
 
-  <div class="wrap">
-
-    <section id="stories">
+  <section id="stories" class="stories-section">
+    <div class="wrap stories-inner">
       <div class="section-head">
         <div>
           <div class="label">Latest</div>
@@ -1956,7 +2022,10 @@
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
+
+  <div class="wrap">
 
     <section id="about">
       <div class="about-card">
