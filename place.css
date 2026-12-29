@@ -1,0 +1,250 @@
+/* Shared card and food trail extensions for Himachal Pradesh detail pages.
+   Load after attraction.css so all base Midnight Himalaya tokens, navbar,
+   hero, quick facts, nearby, pager, plan box, and footer stay consistent. */
+
+.card-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.card-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.info-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+  transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.info-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-lg);
+}
+
+.card-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.photo-note {
+  position: relative;
+  z-index: 1;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(243, 237, 228, 0.86);
+  background: rgba(11, 21, 28, 0.66);
+  border: 1px solid rgba(243, 237, 228, 0.16);
+  padding: 4px 10px;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.g1 {
+  background: radial-gradient(circle at 78% 22%, rgba(224, 168, 71, 0.36), transparent 55%), linear-gradient(145deg, #28241d 0%, #172b35 58%, #0f1c24 100%);
+}
+
+.g2 {
+  background: radial-gradient(circle at 22% 26%, rgba(43, 179, 163, 0.36), transparent 54%), linear-gradient(145deg, #1b3136 0%, #16262f 60%, #0f1c24 100%);
+}
+
+.g3 {
+  background: radial-gradient(circle at 74% 20%, rgba(43, 179, 163, 0.30), transparent 54%), linear-gradient(145deg, #1d2c36 0%, #16262f 58%, #0f1c24 100%);
+}
+
+.g4 {
+  background: radial-gradient(circle at 26% 24%, rgba(224, 168, 71, 0.30), transparent 55%), linear-gradient(145deg, #252431 0%, #16262f 58%, #0f1c24 100%);
+}
+
+.g5 {
+  background: radial-gradient(circle at 80% 28%, rgba(206, 146, 68, 0.36), transparent 54%), linear-gradient(145deg, #2c241b 0%, #192b35 62%, #0f1c24 100%);
+}
+
+.g6 {
+  background: radial-gradient(circle at 28% 20%, rgba(43, 179, 163, 0.32), transparent 52%), radial-gradient(circle at 82% 76%, rgba(224, 168, 71, 0.24), transparent 52%), linear-gradient(145deg, #1c2c34 0%, #14222a 60%, #0f1c24 100%);
+}
+
+.card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.tag {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(43, 179, 163, 0.14);
+  color: var(--accent2);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.tag.gold {
+  background: rgba(224, 168, 71, 0.14);
+  color: var(--accent);
+}
+
+.card-body h3 {
+  font-size: 1.16rem;
+  line-height: 1.28;
+}
+
+.card-body p {
+  font-size: 0.91rem;
+  color: var(--muted);
+  flex: 1;
+}
+
+.try-note {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Highlight Split Box (e.g. McLeod Ganj & Triund) */
+.highlight-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.highlight-card {
+  background: radial-gradient(circle at 90% 0%, rgba(43, 179, 163, 0.12), transparent 58%), var(--surface);
+  border: 1px solid rgba(43, 179, 163, 0.28);
+  border-radius: var(--radius-lg);
+  padding: 26px 28px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.highlight-card h3 {
+  font-size: 1.26rem;
+  line-height: 1.25;
+}
+
+.highlight-card p {
+  font-size: 0.94rem;
+  color: rgba(243, 237, 228, 0.86);
+  line-height: 1.66;
+}
+
+.highlight-card .mini-note {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 0.83rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .card-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .card-grid-3,
+  .card-grid-2,
+  .highlight-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .card-body,
+  .highlight-card {
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .info-card {
+    transition: none;
+  }
+
+  .info-card:hover {
+    transform: none;
+  }
+}
+
+/* Optional photo inside card-media & hero missing-image fallback */
+.card-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.info-card:hover .card-media img {
+  transform: scale(1.05);
+}
+
+.card-media .photo-note.auto {
+  display: none;
+}
+
+.card-media.is-missing .photo-note.auto {
+  display: inline-flex;
+}
+
+.attr-hero.is-missing {
+  background: radial-gradient(circle at 76% 24%, rgba(224, 168, 71, 0.32), transparent 54%), radial-gradient(circle at 18% 72%, rgba(43, 179, 163, 0.24), transparent 54%), linear-gradient(145deg, #1d2c36 0%, #12212b 60%, #0f1c24 100%);
+}
+
+.hero-photo-note {
+  display: none;
+  position: absolute;
+  top: calc(88px + env(safe-area-inset-top, 0px));
+  right: 24px;
+  z-index: 2;
+}
+
+.attr-hero.is-missing .hero-photo-note {
+  display: inline-flex;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-media img {
+    transition: none;
+  }
+
+  .info-card:hover .card-media img {
+    transform: none;
+  }
+}
