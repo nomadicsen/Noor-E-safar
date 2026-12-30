@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kerala — Solo Travel, Backwaters &amp; Food Guide | Noorsafar</title>
+  <meta name="description"
+    content="Budget solo travel guide to Kerala: Munnar, Varkala, Kochi, Wayanad, Idukki, Onam, Thrissur Pooram, Kerala food trail, and monsoon safety tips.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="attraction.css">
+  <link rel="stylesheet" href="place.css">
+  <style>
+    .region-nav {
+      padding-top: 28px;
+    }
+
+    .region-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .region-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+    }
+
+    .region-pill:hover,
+    .region-pill:focus-visible {
+      border-color: var(--accent);
+      background: var(--surface-elevated);
+      color: var(--accent);
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .region-pill:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .kl-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .kl-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .kl-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .kl-card:hover,
+    .kl-card:focus-visible {
+      transform: translateY(-3px);
+      border-color: rgba(224, 168, 71, 0.56);
+      box-shadow: var(--shadow-lg);
+      outline: none;
+    }
+
+    .kl-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .kl-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .kl-media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .kl-card:hover .kl-media img {
+      transform: scale(1.05);
+    }
+
+    .kl-media .photo-note {
+      display: none;
+    }
+
+    .kl-media.is-missing .photo-note {
+      display: inline-flex;
+    }
+
+    .kl-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .kl-body h3 {
+      font-size: 1.24rem;
+      line-height: 1.25;
+    }
+
+    .kl-body p {
+      font-size: 0.93rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .attr-line {
+      font-size: 0.84rem;
+      color: rgba(243, 237, 228, 0.86);
+      line-height: 1.48;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+
+    .attr-line strong {
+      color: var(--accent2);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-right: 6px;
+    }
+
+    .solo-tip {
+      margin-top: 2px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(15, 28, 36, 0.72);
+      border: 1px solid rgba(43, 179, 163, 0.24);
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: rgba(243, 237, 228, 0.88);
+    }
+
+    .solo-tip strong {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-right: 6px;
+    }
+
+    .read-more {
+      margin-top: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .read-more .arrow {
+      display: inline-block;
+      transition: transform 0.22s ease;
+    }
+
+    .kl-card:hover .read-more .arrow,
+    .kl-card:focus-visible .read-more .arrow {
+      transform: translateX(4px);
+    }
+
+    .back-bar {
+      padding: 44px 0 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .back-bar .back-link {
+      margin-bottom: 0;
+      padding: 11px 22px;
+      font-size: 0.92rem;
+      min-height: 44px;
+    }
+
+    @media (max-width: 960px) {
+      .kl-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .kl-grid,
+      .kl-grid-3 {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .kl-body {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="nav-bar" id="nav-bar">
+    <div class="wrap">
+      <nav>
+        <a class="logo" href="index.html#top">Noor<span>safar</span></a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu"
+          aria-expanded="false" aria-controls="nav-links">
+          <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+          <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+        <div class="nav-links" id="nav-links">
+          <a href="index.html#destinations">Destinations</a>
+          <a href="index.html#itineraries">Itineraries</a>
+          <a href="index.html#services">Plan my trip</a>
+          <a href="index.html#stories">Stories</a>
+          <a href="index.html#about">About</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <header class="attr-hero" id="top">
+    <img class="attr-hero-img" src="images/kerala-backwaters.jpg"
+      alt="Tranquil palm-lined backwaters and traditional wooden boat in Kerala">
+    <div class="wrap attr-hero-inner">
+      <a class="back-link" href="index.html#destinations">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5" />
+          <path d="M12 19l-7-7 7-7" />
+        </svg>
+        Back to destinations
+      </a>
+      <div class="attr-hero-copy">
+        <div class="hero-badge">Slow Travel · South India</div>
+        <h1>Kerala</h1>
+        <p>Backwaters, tea hills, spice trails and the flavours of God's Own Country</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="facts-section" aria-label="Quick facts about Kerala">
+      <div class="facts-grid">
+        <div class="fact-card">
+          <div class="fact-label">Best season</div>
+          <div class="fact-value">Oct – Mar</div>
+          <div class="fact-note">Pleasant weather across coast and hills. Monsoon brings heavy rain (verify before publishing).</div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-label">Ideal days</div>
+          <div class="fact-value">7 – 10 days</div>
+          <div class="fact-note">Enough for a relaxed mix of hills, coast, and Kochi (verify before publishing).</div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-label">Daily budget</div>
+          <div class="fact-value">Placeholder</div>
+          <div class="fact-note">Varies by homestays, season, and transport. Check current rates (verify before publishing).</div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-label">How to reach</div>
+          <div class="fact-value">Train, bus &amp; flights</div>
+          <div class="fact-note">Connected via Kochi, Thiruvananthapuram, and Kozhikode. Check official schedules (verify before publishing).</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="region-nav" aria-label="Jump to section">
+      <div class="region-pills">
+        <a class="region-pill" href="#destinations">Destinations</a>
+        <a class="region-pill" href="#festivals">Festivals</a>
+        <a class="region-pill" href="#food-trail">Food trail</a>
+      </div>
+    </div>
+
+    <section id="destinations">
+      <div class="section-head">
+        <div class="label">Explore Kerala</div>
+        <h2>Destinations of Kerala</h2>
+      </div>
+      <div class="kl-grid-3">
+        <a class="kl-card" href="munnar.html">
+          <div class="kl-media g2">
+            <img src="images/munnar.jpg" alt="Rolling green tea gardens draped in mist around Munnar in the Western Ghats"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="kl-body">
+            <span class="tag gold">Hill Station</span>
+            <h3>Munnar</h3>
+            <p>A tea-covered hill station in the Western Ghats, cool, green and misty.</p>
+            <div class="attr-line"><strong>Top attractions</strong> Mattupetty Dam, Echo Point, Kolukkumalai Tea Estate, Tea Museum.</div>
+            <div class="solo-tip"><strong>Solo tip</strong> Pack a light jacket and check monsoon landslide advisories before heading up winding ghat roads.</div>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="kl-card" href="varkala.html">
+          <div class="kl-media g3">
+            <img src="images/varkala.jpg" alt="Red laterite cliffs overlooking the Arabian Sea at Varkala Beach in Kerala"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="kl-body">
+            <span class="tag">Clifftop Beach</span>
+            <h3>Varkala</h3>
+            <p>A relaxed clifftop beach town with a sacred temple and quiet backwaters.</p>
+            <div class="attr-line"><strong>Top attractions</strong> Janardhana Swamy Temple, Kappil Lake, Varkala Beach, Anjengo Fort, Ponnumthuruthu Island.</div>
+            <div class="solo-tip"><strong>Solo tip</strong> Swim only in lifeguard-marked zones; currents can be strong along this coast.</div>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="kl-card" href="kochi.html">
+          <div class="kl-media g1">
+            <img src="images/kochi.jpg" alt="Chinese fishing nets and colonial-era waterfront lanes in Fort Kochi, Kerala"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="kl-body">
+            <span class="tag gold">Port City</span>
+            <h3>Kochi</h3>
+            <p>A historic port city with Portuguese, Dutch, Jewish and British influences.</p>
+            <div class="attr-line"><strong>Top attractions</strong> Fort Kochi Beach, Vasco da Gama Square, Mattancherry Palace, Kerala Folklore Museum.</div>
+            <div class="solo-tip"><strong>Solo tip</strong> Fort Kochi is easy to explore on foot; use public ferries between the islands for a budget view.</div>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="kl-card" href="wayanad.html">
+          <div class="kl-media g5">
+            <img src="images/wayanad.jpg" alt="Misty forested hills and spice plantations across Wayanad in northern Kerala"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="kl-body">
+            <span class="tag">Hills &amp; Wildlife</span>
+            <h3>Wayanad</h3>
+            <p>A green district of misty peaks, forests, waterfalls and spice plantations.</p>
+            <div class="attr-line"><strong>Top attractions</strong> Western Ghats peaks, wildlife sanctuaries, waterfalls, ancient caves.</div>
+            <div class="solo-tip"><strong>Solo tip</strong> Plan routes around daylight hours, and avoid forest roads and hikes during heavy monsoon rain.</div>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="kl-card" href="idukki.html">
+          <div class="kl-media g4">
+            <img src="images/idukki.jpg" alt="High forested ridges, mountain reservoirs, and spice gardens of Idukki, Kerala"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="kl-body">
+            <span class="tag gold">Mountain District</span>
+            <h3>Idukki</h3>
+            <p>A mountain district of dams, high peaks, spice gardens and national parks.</p>
+            <div class="attr-line"><strong>Top attractions</strong> Ayyappancovil Hanging Bridge, Anamudi Peak, Anamudi Shola National Park, Mangala Devi Temple.</div>
+            <div class="solo-tip"><strong>Solo tip</strong> Bus connections can be slow between hill towns; allow buffer time and check weather alerts.</div>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section id="festivals">
+      <div class="section-head">
+        <div class="label">Celebrate local</div>
+        <h2>Festivals of Kerala</h2>
+      </div>
+      <div class="kl-grid">
+        <a class="kl-card" href="onam.html">
+          <div class="kl-media g1">
+            <img src="images/onam.jpg" alt="Colorful floral pookalam carpet and festive celebration during Onam in Kerala"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="kl-body">
+            <span class="tag gold">Chingam · Usually Aug – Sep</span>
+            <h3>Onam</h3>
+            <p>Kerala's harvest festival celebrated across the state with pookalam flower carpets, Onasadya feasts, boat races, and traditional dance. Dates vary yearly (verify before publishing).</p>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="kl-card" href="thrissur-pooram.html">
+          <div class="kl-media g3">
+            <img src="images/thrissur-pooram.jpg" alt="Decorated temple elephants and silk parasols during Thrissur Pooram in Kerala"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="kl-body">
+            <span class="tag">Medam · Usually Apr – May</span>
+            <h3>Thrissur Pooram</h3>
+            <p>A grand temple festival at Vadakkunnathan Temple in Thrissur, famous for Kudamattam umbrella exchanges, percussion ensembles, and crowds. Dates vary yearly (verify before publishing).</p>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section id="food-trail">
+      <div class="section-head">
+        <div class="label">Eat local</div>
+        <h2>Kerala food trail</h2>
+      </div>
+      <div class="card-grid-3">
+        <article class="info-card">
+          <div class="card-media g2"><span class="photo-note">Photo coming soon</span></div>
+          <div class="card-body">
+            <span class="tag gold">Breakfast classic</span>
+            <h3>Appam with stew</h3>
+            <p>Soft, lacy fermented rice pancakes paired with mild coconut-milk stew. Widely available in vegetarian (vegetable stew) and non-vegetarian versions.</p>
+          </div>
+        </article>
+        <article class="info-card">
+          <div class="card-media g1"><span class="photo-note">Photo coming soon</span></div>
+          <div class="card-body">
+            <span class="tag">Vegetarian staple</span>
+            <h3>Puttu and kadala curry</h3>
+            <p>Steamed rice-and-coconut cylinders served with spiced black chickpea curry — naturally vegetarian and filling for a budget breakfast.</p>
+          </div>
+        </article>
+        <article class="info-card">
+          <div class="card-media g5"><span class="photo-note">Photo coming soon</span></div>
+          <div class="card-body">
+            <span class="tag gold">Pure vegetarian</span>
+            <h3>Kerala sadya</h3>
+            <p>A traditional multi-dish vegetarian feast served on a banana leaf, featuring rice, sambar, avial, thoran, pachadi, pickles, and papadam.</p>
+          </div>
+        </article>
+        <article class="info-card">
+          <div class="card-media g3"><span class="photo-note">Photo coming soon</span></div>
+          <div class="card-body">
+            <span class="tag">Coastal specialty</span>
+            <h3>Karimeen pollichathu</h3>
+            <p>Pearl spot fish marinated in spices and slow-roasted inside a banana leaf. Non-vegetarian dish; vegetarians can ask for banana-leaf vegetable meals instead.</p>
+          </div>
+        </article>
+        <article class="info-card">
+          <div class="card-media g4"><span class="photo-note">Photo coming soon</span></div>
+          <div class="card-body">
+            <span class="tag gold">Malabar classic</span>
+            <h3>Malabar biryani</h3>
+            <p>Fragrant short-grain Kaima rice layered with caramelized onions, ghee, and gentle spices. Typically meat or seafood, with vegetable biryani widely offered.</p>
+          </div>
+        </article>
+        <article class="info-card">
+          <div class="card-media g2"><span class="photo-note">Photo coming soon</span></div>
+          <div class="card-body">
+            <span class="tag">Vegetarian snack</span>
+            <h3>Banana chips and jaggery snacks</h3>
+            <p>Crisp coconut-oil fried Nendran banana chips and sweet sharkara varatti (jaggery-coated chips) — vegetarian travel snacks found at local bakeries.</p>
+          </div>
+        </article>
+        <article class="info-card">
+          <div class="card-media g1"><span class="photo-note">Photo coming soon</span></div>
+          <div class="card-body">
+            <span class="tag gold">Vegetarian dessert</span>
+            <h3>Payasam</h3>
+            <p>Warm, sweet pudding made with milk or coconut milk, jaggery, rice or vermicelli, and roasted cashews — a vegetarian staple of feasts and temples.</p>
+          </div>
+        </article>
+        <article class="info-card">
+          <div class="card-media g5"><span class="photo-note">Photo coming soon</span></div>
+          <div class="card-body">
+            <span class="tag">Vegetarian sweet</span>
+            <h3>Unniyappam</h3>
+            <p>Small fried rice-flour, jaggery, and banana fritters scented with cardamom and coconut bits — a classic vegetarian tea-time bite.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="solo-tips">
+      <div class="section-head">
+        <div class="label">Stay smart</div>
+        <h2>Solo travel tips and safety</h2>
+      </div>
+      <div class="tips-card">
+        <ul class="tips-list">
+          <li><span class="tip-dot" aria-hidden="true"></span><span><strong>Monsoon advisories (June to September):</strong> Heavy rain increases landslide risk in Munnar, Wayanad, and Idukki, and makes beach seas rough and dangerous. Always check local road and weather advisories before travelling.</span></li>
+          <li><span class="tip-dot" aria-hidden="true"></span><span><strong>Beach &amp; water safety:</strong> At coastal towns like Varkala, swim only in lifeguard-marked areas and watch out for strong currents. Avoid walking onto wet rocks at high tide.</span></li>
+          <li><span class="tip-dot" aria-hidden="true"></span><span><strong>Public transport is budget-friendly:</strong> KSRTC buses, trains, and Kochi ferries connect most major hubs safely. Confirm timings locally or on official sites (verify before publishing).</span></li>
+          <li><span class="tip-dot" aria-hidden="true"></span><span><strong>Temple etiquette &amp; dress:</strong> Dress modestly at temples and sacred sites; several Kerala temples have strict dress codes and footwear rules. Check local norms before entering.</span></li>
+          <li><span class="tip-dot" aria-hidden="true"></span><span><strong>Heat, hydration &amp; mosquitoes:</strong> Coastal humidity can drain energy fast. Carry water, sunscreen, and repellent, especially in hill estates and near backwaters.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="plan-trip">
+      <div class="plan-box">
+        <div class="label">Need help planning?</div>
+        <h2>Plan this trip</h2>
+        <p>Want a custom Kerala solo route across hills, coast, and food stops? Send a message on WhatsApp.</p>
+        <div class="plan-actions">
+          <a class="btn whatsapp"
+            href="https://wa.me/919319704987?text=Hi%20Noorsafar!%20I%20would%20like%20help%20planning%20a%20solo%20trip%20to%20Kerala."
+            target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            </svg>
+            Chat on WhatsApp
+          </a>
+          <a class="btn outline" href="index.html#itineraries">View itineraries</a>
+        </div>
+        <div class="plan-note">Placeholder WhatsApp number: +91 93197 04987 · Replace link before publishing.</div>
+      </div>
+    </section>
+
+    <div class="back-bar">
+      <a class="back-link" href="index.html#destinations">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5" />
+          <path d="M12 19l-7-7 7-7" />
+        </svg>
+        Back to destinations
+      </a>
+    </div>
+
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">Noor<span>safar</span> · Light of the Journey</div>
+        <div class="footer-links">
+          <a href="index.html#destinations">Destinations</a>
+          <a href="index.html#itineraries">Itineraries</a>
+          <a href="index.html#services">Services</a>
+          <a href="index.html#stories">Stories</a>
+          <a href="index.html#about">About</a>
+          <a href="https://instagram.com/noorsafar.india" style="color:var(--accent2)" target="_blank"
+            rel="noopener noreferrer">@noorsafar.india</a>
+        </div>
+      </div>
+      <div class="footer-note">
+        © 2026 Noorsafar · About · Contact · Privacy · Terms<br>
+        Disclosure: some links are affiliate links, and I may earn a commission if you buy through them. Sponsored
+        content is always labeled.
+      </div>
+    </footer>
+  </main>
+
+  <script src="nav.js"></script>
+</body>
+
+</html>
