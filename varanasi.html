@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Varanasi (Banaras) — Solo Travel, Ghats &amp; Food Guide | Noorsafar</title>
+  <meta name="description"
+    content="Budget solo travel guide to Varanasi (Banaras): Dashashwamedh Ghat, Kashi Vishwanath, Manikarnika Ghat etiquette, Assi Ghat, Ganga boat tips, festivals, and Banarasi food trail.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="attraction.css">
+  <link rel="stylesheet" href="place.css">
+  <style>
+    .region-nav {
+      padding-top: 28px;
+    }
+
+    .region-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .region-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+    }
+
+    .region-pill:hover,
+    .region-pill:focus-visible {
+      border-color: var(--accent);
+      background: var(--surface-elevated);
+      color: var(--accent);
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .region-pill:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .vn-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .vn-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .vn-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .vn-card:hover,
+    .vn-card:focus-visible {
+      transform: translateY(-3px);
+      border-color: rgba(224, 168, 71, 0.56);
+      box-shadow: var(--shadow-lg);
+      outline: none;
+    }
+
+    .vn-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .vn-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .vn-media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .vn-card:hover .vn-media img {
+      transform: scale(1.05);
+    }
+
+    .vn-media .photo-note {
+      display: none;
+    }
+
+    .vn-media.is-missing .photo-note {
+      display: inline-flex;
+    }
+
+    .vn-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .vn-body h3 {
+      font-size: 1.2rem;
+      line-height: 1.25;
+    }
+
+    .vn-body p {
+      font-size: 0.93rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .solo-tip {
+      margin-top: 2px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(15, 28, 36, 0.72);
+      border: 1px solid rgba(43, 179, 163, 0.24);
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: rgba(243, 237, 228, 0.88);
+    }
+
+    .solo-tip strong {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-right: 6px;
+    }
+
+    .read-more {
+      margin-top: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .read-more .arrow {
+      display: inline-block;
+      transition: transform 0.22s ease;
+    }
+
+    .vn-card:hover .read-more .arrow,
+    .vn-card:focus-visible .read-more .arrow {
+      transform: translateX(4px);
+    }
+
+    .food-intro {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-top: -8px;
+      margin-bottom: 22px;
+      max-width: 68ch;
+    }
+
+    .back-bar {
+      padding: 44px 0 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .back-bar .back-link {
+      margin-bottom: 0;
+      padding: 11px 22px;
+      font-size: 0.92rem;
+      min-height: 44px;
+    }
+
+    @media (max-width: 960px) {
+      .vn-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .vn-grid-2,
+      .vn-grid-3 {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .vn-body {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="nav-bar" id="nav-bar">
+    <div class="wrap">
+      <nav>
+        <a class="logo" href="index.html#top">Noor<span>safar</span></a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu"
+          aria-expanded="false" aria-controls="nav-links">
+          <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+          <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+        <div class="nav-links" id="nav-links">
+          <a href="index.html#destinations">Destinations</a>
+          <a href="index.html#itineraries">Itineraries</a>
+          <a href="index.html#services">Plan my trip</a>
+          <a href="index.html#stories">Stories</a>
+          <a href="index.html#about">About</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <header class="attr-hero" id="top">
+    <img class="attr-hero-img" src="images/Destinations-&-food-trails-varanasi-card.jpg"
+      alt="Boats lined along the historic riverfront ghats of Varanasi on the Ganga at twilight">
+    <div class="wrap attr-hero-inner">
+      <a class="back-link" href="index.html#destinations">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5" />
+          <path d="M12 19l-7-7 7-7" />
+        </svg>
+        Back to destinations
+      </a>
+      <div class="attr-hero-copy">
+        <div class="hero-badge">Spiritual Ghats · Uttar Pradesh</div>
+        <h1>Varanasi (Banaras)</h1>
+        <p>Ghats, temples, boat rides and the flavours of Kashi</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="facts-section" aria-label="Quick facts about Varanasi">
+      <div class="facts-grid">
+        <div class="fact-card">
+          <div class="fact-label">Best season</div>
+          <div class="fact-value">Oct – Mar</div>
+          <div class="fact-note">Cool mornings for ghat walks and boat rides. Summers are very hot (verify before publishing).</div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-label">Ideal days</div>
+          <div class="fact-value">3 – 4 days</div>
+          <div class="fact-note">Covers major ghats, temples, BHU museum, and street food lanes (verify before publishing).</div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-label">Daily budget</div>
+          <div class="fact-value">Placeholder</div>
+          <div class="fact-note">Depends on stays, boats, and festival dates. Check current rates (verify before publishing).</div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-label">How to reach</div>
+          <div class="fact-value">Train, flight &amp; bus</div>
+          <div class="fact-note">Well connected via Varanasi stations and airport. Check official schedules (verify before publishing).</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="region-nav" aria-label="Jump to section">
+      <div class="region-pills">
+        <a class="region-pill" href="#attractions">Attractions</a>
+        <a class="region-pill" href="#festivals">Festivals</a>
+        <a class="region-pill" href="#food-trail">Food trail</a>
+      </div>
+    </div>
+
+    <section id="attractions">
+      <div class="section-head">
+        <div class="label">Explore Kashi</div>
+        <h2>Top attractions in Varanasi</h2>
+      </div>
+      <div class="vn-grid-2">
+        <a class="vn-card" href="dashashwamedh-ghat.html">
+          <div class="vn-media g1">
+            <img src="images/dashashwamedh-ghat.jpg" alt="Evening lamps illuminating the steps of Dashashwamedh Ghat in Varanasi"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="vn-body">
+            <span class="tag gold">Main Ghat</span>
+            <h3>Dashashwamedh Ghat</h3>
+            <p>One of Varanasi's busiest and most atmospheric ghats, famous for the grand evening Ganga Aarti.</p>
+            <div class="solo-tip"><strong>Solo tip</strong> Arrive well before dusk and ignore touts trying to sell "VIP" seating for the aarti.</div>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="vn-card" href="kashi-vishwanath.html">
+          <div class="vn-media g4">
+            <img src="images/kashi-vishwanath.jpg" alt="Temple spires and sandstone corridor surrounding Shri Kashi Vishwanath Temple in Varanasi"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="vn-body">
+            <span class="tag">Sacred Temple</span>
+            <h3>Shri Kashi Vishwanath Temple</h3>
+            <p>One of the most sacred Shiva temples in India and the spiritual heart of Kashi.</p>
+            <div class="solo-tip"><strong>Solo tip</strong> Security is strict with phones and bags — check current cloakroom rules and dress modestly (verify before publishing).</div>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="vn-card" href="manikarnika-ghat.html">
+          <div class="vn-media g5">
+            <img src="images/manikarnika-ghat.jpg" alt="Historic sandstone architecture and riverfront steps near Manikarnika Ghat in Varanasi"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="vn-body">
+            <span class="tag gold">Sacred Ghat</span>
+            <h3>Manikarnika Ghat</h3>
+            <p>One of the oldest and holiest ghats, a major cremation ground tied to the Hindu belief in liberation.</p>
+            <div class="solo-tip"><strong>Solo tip</strong> Do not photograph or film cremations, stay silent at a respectful distance, and decline offers to "show you around" for donations.</div>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="vn-card" href="panchganga-ghat.html">
+          <div class="vn-media g2">
+            <img src="images/panchganga-ghat.jpg" alt="Quiet stone steps overlooking the Ganga at Panchganga Ghat in Varanasi"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="vn-body">
+            <span class="tag">Historic Ghat</span>
+            <h3>Panchganga Ghat</h3>
+            <p>A sacred ghat said to be where five rivers meet, with the Ganga joined invisibly by Yamuna, Saraswati, Kirana and Dhutapapa.</p>
+            <div class="solo-tip"><strong>Solo tip</strong> Visit early in the morning for a calmer walk away from the busiest central lanes.</div>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="vn-card" href="tulsi-manas-temple.html">
+          <div class="vn-media g3">
+            <img src="images/tulsi-manas-temple.jpg" alt="White marble facade of Tulsi Manas Temple in Varanasi"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="vn-body">
+            <span class="tag gold">Temple</span>
+            <h3>Tulsi Manas Temple</h3>
+            <p>A temple to Lord Rama, built in 1964 and linked to the poet Tulsidas, who is believed to have written the Ramcharitmanas here.</p>
+            <div class="solo-tip"><strong>Solo tip</strong> Keep footwear outside in the designated spot and check visiting rules locally (verify before publishing).</div>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="vn-card" href="assi-ghat.html">
+          <div class="vn-media g1">
+            <img src="images/assi-ghat.jpg" alt="Golden sunrise light shining over wide stone steps at Assi Ghat in Varanasi"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="vn-body">
+            <span class="tag">Sunrise Ghat</span>
+            <h3>Assi Ghat</h3>
+            <p>A relaxed ghat at the meeting point of the Ganga and the Assi, with a large Shivalinga under a peepal tree and a lively sunrise and morning scene.</p>
+            <div class="solo-tip"><strong>Solo tip</strong> Base nearby if you want easier autos, quiet cafes, and morning walks along the wide ghat steps.</div>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="vn-card" href="ganga-river.html">
+          <div class="vn-media g2">
+            <img src="images/ganga-river.jpg" alt="Wooden rowboats drifting across the Ganga River past Varanasi's historic skyline at dawn"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="vn-body">
+            <span class="tag gold">Riverfront</span>
+            <h3>Ganga River</h3>
+            <p>The soul of Varanasi, where daily life, ritual and the cycle of birth, life and death all sit side by side.</p>
+            <div class="solo-tip"><strong>Solo tip</strong> Book boats through reviewed operators with life jackets, agree the fare upfront, and watch slippery river steps.</div>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="vn-card" href="bharat-kala-bhavan.html">
+          <div class="vn-media g4">
+            <img src="images/bharat-kala-bhavan.jpg" alt="Museum building and leafy courtyard of Bharat Kala Bhavan inside Banaras Hindu University"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="vn-body">
+            <span class="tag">Museum</span>
+            <h3>Bharat Kala Bhavan</h3>
+            <p>A well-known art and archaeology museum at Banaras Hindu University, founded in 1920, with a rich collection of artefacts, paintings and sculpture.</p>
+            <div class="solo-tip"><strong>Solo tip</strong> Pair it with a calm walk across the BHU campus; check official opening days first (verify before publishing).</div>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section id="festivals">
+      <div class="section-head">
+        <div class="label">Celebrate Kashi</div>
+        <h2>Festivals of Varanasi</h2>
+      </div>
+      <div class="vn-grid-3">
+        <a class="vn-card" href="dev-deepawali.html">
+          <div class="vn-media g1">
+            <img src="images/dev-deepawali.jpg" alt="Thousands of earthen lamps illuminating Varanasi's Ganga ghats on Dev Deepawali night"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="vn-body">
+            <span class="tag gold">Kartik Purnima · Usually Nov</span>
+            <h3>Dev Deepawali</h3>
+            <p>Usually on Kartik Purnima, about 15 days after Diwali (generally November). The ghats glow with lakhs of earthen lamps.</p>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="vn-card" href="maha-shivaratri.html">
+          <div class="vn-media g4">
+            <img src="images/maha-shivaratri.jpg" alt="Pilgrims gathered for night-long prayer and chanting during Maha Shivaratri in Varanasi"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="vn-body">
+            <span class="tag">Phalguna · Usually Feb – Mar</span>
+            <h3>Maha Shivaratri</h3>
+            <p>Usually in the Hindu month of Phalguna (generally February to March). A night of prayer and fasting for Lord Shiva.</p>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="vn-card" href="holi.html">
+          <div class="vn-media g3">
+            <img src="images/holi.jpg" alt="Bright festival colors floating over celebrants in the lanes and ghats of Varanasi during Holi"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="vn-body">
+            <span class="tag gold">Phalguna Purnima · Usually Mar</span>
+            <h3>Holi</h3>
+            <p>Usually on Phalguna Purnima and the day after (generally March). Colour, music and street celebrations.</p>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section id="food-trail">
+      <div class="section-head">
+        <div class="label">Eat local</div>
+        <h2>Varanasi food trail</h2>
+      </div>
+      <p class="food-intro">Many food shops near the temples and old-city ghats are pure vegetarian — ask locals for busy morning stalls turning out fresh batches.</p>
+      <div class="card-grid-3">
+        <article class="info-card">
+          <div class="card-media g1"><span class="photo-note">Photo coming soon</span></div>
+          <div class="card-body">
+            <span class="tag gold">Breakfast</span>
+            <h3>Kachori sabzi</h3>
+            <p>Crisp puffed pastries served hot with spiced potato curry — Kashi's beloved morning street breakfast at vegetarian stalls near the lanes.</p>
+          </div>
+        </article>
+        <article class="info-card">
+          <div class="card-media g3"><span class="photo-note">Photo coming soon</span></div>
+          <div class="card-body">
+            <span class="tag">Sweet</span>
+            <h3>Jalebi</h3>
+            <p>Crunchy, syrup-soaked spirals fried fresh right beside kachori pans — best eaten warm in the morning.</p>
+          </div>
+        </article>
+        <article class="info-card">
+          <div class="card-media g5"><span class="photo-note">Photo coming soon</span></div>
+          <div class="card-body">
+            <span class="tag gold">Evening chaat</span>
+            <h3>Tamatar chaat &amp; tikki chaat</h3>
+            <p>Tangy mashed spiced tomatoes cooked with crisp toppings alongside golden potato tikkis, chutneys, and yogurt.</p>
+          </div>
+        </article>
+        <article class="info-card">
+          <div class="card-media g2"><span class="photo-note">Photo coming soon</span></div>
+          <div class="card-body">
+            <span class="tag">Hearty meal</span>
+            <h3>Baati chokha (litti chokha)</h3>
+            <p>Roasted wheat-flour balls served warm with ghee and smoky mashed potato, tomato, and brinjal chokha.</p>
+          </div>
+        </article>
+        <article class="info-card">
+          <div class="card-media g4"><span class="photo-note">Photo coming soon</span></div>
+          <div class="card-body">
+            <span class="tag gold">Winter seasonal</span>
+            <h3>Malaiyo</h3>
+            <p>An airy, saffron-scented milk foam dessert topped with pistachios and almonds — available only during cool winter mornings (verify before publishing).</p>
+          </div>
+        </article>
+        <article class="info-card">
+          <div class="card-media g1"><span class="photo-note">Photo coming soon</span></div>
+          <div class="card-body">
+            <span class="tag">Drink</span>
+            <h3>Banarasi lassi</h3>
+            <p>Thick churned yogurt crowned with creamy malai, served chilled in earthy clay kulhads inside the old lanes.</p>
+          </div>
+        </article>
+        <article class="info-card">
+          <div class="card-media g3"><span class="photo-note">Photo coming soon</span></div>
+          <div class="card-body">
+            <span class="tag gold">Festive drink</span>
+            <h3>Thandai</h3>
+            <p>Spiced chilled milk blended with almonds, fennel, rose petals, and pepper. Some versions may contain bhang — always ask before drinking it.</p>
+          </div>
+        </article>
+        <article class="info-card">
+          <div class="card-media g5"><span class="photo-note">Photo coming soon</span></div>
+          <div class="card-body">
+            <span class="tag">Local tradition</span>
+            <h3>Banarasi paan</h3>
+            <p>Betel leaf folded with sweet or aromatic fillings — a classic cultural finish to an evening walk in Varanasi.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="solo-tips">
+      <div class="section-head">
+        <div class="label">Stay smart</div>
+        <h2>Solo travel tips and safety</h2>
+      </div>
+      <div class="tips-card">
+        <ul class="tips-list">
+          <li><span class="tip-dot" aria-hidden="true"></span><span><strong>Watch for common scams:</strong> Be cautious of touts selling "VIP" aarti seats, unofficial "priests" demanding donations, inflated boat fares, and fake guides near lanes and cremation ghats.</span></li>
+          <li><span class="tip-dot" aria-hidden="true"></span><span><strong>Boat &amp; river step safety:</strong> Use reviewed boat operators with life jackets, agree prices before boarding, walk carefully on slippery ghat steps, and judge river water quality cautiously before bathing.</span></li>
+          <li><span class="tip-dot" aria-hidden="true"></span><span><strong>Narrow lanes &amp; festival crowds:</strong> Old-city lanes are tight and busy. During Dev Deepawali, Maha Shivaratri, and Holi, crowds become intense — keep valuables zipped in front and plan your return early.</span></li>
+          <li><span class="tip-dot" aria-hidden="true"></span><span><strong>Ask about bhang before drinking thandai:</strong> Especially around Holi and Maha Shivaratri, thandai can contain bhang; always confirm ingredients first.</span></li>
+          <li><span class="tip-dot" aria-hidden="true"></span><span><strong>Dress modestly &amp; keep offline maps:</strong> Respect temple rules around modest attire, footwear, and electronics; keep offline maps saved for winding lanes near the river.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="plan-trip">
+      <div class="plan-box">
+        <div class="label">Need help planning?</div>
+        <h2>Plan this trip</h2>
+        <p>Want honest tips on safe ghat stays, morning boats, and vegetarian food trails in Kashi? Message on WhatsApp.</p>
+        <div class="plan-actions">
+          <a class="btn whatsapp"
+            href="https://wa.me/919319704987?text=Hi%20Noorsafar!%20I%20would%20like%20help%20planning%20a%20solo%20trip%20to%20Varanasi."
+            target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            </svg>
+            Chat on WhatsApp
+          </a>
+          <a class="btn outline" href="index.html#itineraries">View itineraries</a>
+        </div>
+        <div class="plan-note">Placeholder WhatsApp number: +91 93197 04987 · Replace link before publishing.</div>
+      </div>
+    </section>
+
+    <div class="back-bar">
+      <a class="back-link" href="index.html#destinations">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5" />
+          <path d="M12 19l-7-7 7-7" />
+        </svg>
+        Back to destinations
+      </a>
+    </div>
+
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">Noor<span>safar</span> · Light of the Journey</div>
+        <div class="footer-links">
+          <a href="index.html#destinations">Destinations</a>
+          <a href="index.html#itineraries">Itineraries</a>
+          <a href="index.html#services">Services</a>
+          <a href="index.html#stories">Stories</a>
+          <a href="index.html#about">About</a>
+          <a href="https://instagram.com/noorsafar.india" style="color:var(--accent2)" target="_blank"
+            rel="noopener noreferrer">@noorsafar.india</a>
+        </div>
+      </div>
+      <div class="footer-note">
+        © 2026 Noorsafar · About · Contact · Privacy · Terms<br>
+        Disclosure: some links are affiliate links, and I may earn a commission if you buy through them. Sponsored
+        content is always labeled.
+      </div>
+    </footer>
+  </main>
+
+  <script src="nav.js"></script>
+</body>
+
+</html>
