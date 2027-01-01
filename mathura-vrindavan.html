@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mathura-Vrindavan — Solo Travel, Temples &amp; Food Guide | Noorsafar</title>
+  <meta name="description"
+    content="Budget solo travel guide to Mathura-Vrindavan and Barsana: Krishna Janmabhoomi, Radha Rani Temple, Dwarkadhish, Vishram Ghat, Banke Bihari, Prem Mandir, ISKCON, Nidhivan, Govardhan Hill, festivals, and sattvic food trail.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="attraction.css">
+  <link rel="stylesheet" href="place.css">
+  <style>
+    .region-nav {
+      padding-top: 28px;
+    }
+
+    .region-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .region-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+    }
+
+    .region-pill:hover,
+    .region-pill:focus-visible {
+      border-color: var(--accent);
+      background: var(--surface-elevated);
+      color: var(--accent);
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .region-pill:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .mv-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .mv-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .mv-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .mv-card:hover,
+    .mv-card:focus-visible {
+      transform: translateY(-3px);
+      border-color: rgba(224, 168, 71, 0.56);
+      box-shadow: var(--shadow-lg);
+      outline: none;
+    }
+
+    .mv-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .mv-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .mv-media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mv-card:hover .mv-media img {
+      transform: scale(1.05);
+    }
+
+    .mv-media .photo-note {
+      display: none;
+    }
+
+    .mv-media.is-missing .photo-note {
+      display: inline-flex;
+    }
+
+    .mv-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .mv-body h3 {
+      font-size: 1.2rem;
+      line-height: 1.25;
+    }
+
+    .mv-body p {
+      font-size: 0.93rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .solo-tip {
+      margin-top: 2px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(15, 28, 36, 0.72);
+      border: 1px solid rgba(43, 179, 163, 0.24);
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: rgba(243, 237, 228, 0.88);
+    }
+
+    .solo-tip strong {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-right: 6px;
+    }
+
+    .read-more {
+      margin-top: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .read-more .arrow {
+      display: inline-block;
+      transition: transform 0.22s ease;
+    }
+
+    .mv-card:hover .read-more .arrow,
+    .mv-card:focus-visible .read-more .arrow {
+      transform: translateX(4px);
+    }
+
+    .food-intro {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-top: -8px;
+      margin-bottom: 22px;
+      max-width: 72ch;
+    }
+
+    .back-bar {
+      padding: 44px 0 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .back-bar .back-link {
+      margin-bottom: 0;
+      padding: 11px 22px;
+      font-size: 0.92rem;
+      min-height: 44px;
+    }
+
+    @media (max-width: 960px) {
+      .mv-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .mv-grid-2,
+      .mv-grid-3 {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .mv-body {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="nav-bar" id="nav-bar">
+    <div class="wrap">
+      <nav>
+        <a class="logo" href="index.html#top">Noor<span>safar</span></a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu"
+          aria-expanded="false" aria-controls="nav-links">
+          <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+          <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+        <div class="nav-links" id="nav-links">
+          <a href="index.html#destinations">Destinations</a>
+          <a href="index.html#itineraries">Itineraries</a>
+          <a href="index.html#services">Plan my trip</a>
+          <a href="index.html#stories">Stories</a>
+          <a href="index.html#about">About</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <header class="attr-hero" id="top">
+    <img class="attr-hero-img" src="images/mathura-vrindavan.jpg"
+      alt="Temples, Yamuna riverfront ghats, and warm evening light across sacred Mathura-Vrindavan in Uttar Pradesh"
+      onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+    <span class="photo-note hero-photo-note">Photo coming soon</span>
+    <div class="wrap attr-hero-inner">
+      <a class="back-link" href="index.html#destinations">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5" />
+          <path d="M12 19l-7-7 7-7" />
+        </svg>
+        Back to destinations
+      </a>
+      <div class="attr-hero-copy">
+        <div class="hero-badge">Sacred Braj · Uttar Pradesh</div>
+        <h1>Mathura-Vrindavan</h1>
+        <p>The land of Krishna: temples, ghats, festivals and sweet prasad</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="facts-section" aria-label="Quick facts about Mathura-Vrindavan">
+      <div class="facts-grid">
+        <div class="fact-card">
+          <div class="fact-label">Best season</div>
+          <div class="fact-value">Oct – Mar</div>
+          <div class="fact-note">Hot in summer, cold on winter mornings (verify before publishing).</div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-label">Ideal days</div>
+          <div class="fact-value">2 – 3 days</div>
+          <div class="fact-note">Covers Mathura, Vrindavan, Barsana, and Govardhan comfortably (verify before publishing).</div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-label">Daily budget</div>
+          <div class="fact-value">Placeholder</div>
+          <div class="fact-note">Varies by stays, e-rickshaws, and festival crowds (verify before publishing).</div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-label">How to reach</div>
+          <div class="fact-value">Train &amp; road</div>
+          <div class="fact-note">Mathura Junction links Delhi, Agra, and major lines (verify before publishing).</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="region-nav" aria-label="Jump to section">
+      <div class="region-pills">
+        <a class="region-pill" href="#attractions">Attractions</a>
+        <a class="region-pill" href="#festivals">Festivals</a>
+        <a class="region-pill" href="#food-trail">Food trail</a>
+      </div>
+    </div>
+
+    <section id="attractions">
+      <div class="section-head">
+        <div class="label">Explore Braj</div>
+        <h2>Top attractions in Mathura-Vrindavan</h2>
+      </div>
+      <div class="mv-grid-3">
+        <a class="mv-card" href="krishna-janmabhoomi.html">
+          <div class="mv-media g4">
+            <img src="images/krishna-janmabhoomi.jpg" alt="Historic red sandstone arches and domes of Shri Krishna Janmabhoomi complex in Mathura"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="mv-body">
+            <span class="tag gold">Mathura</span>
+            <h3>Shri Krishna Janmabhoomi</h3>
+            <p>The temple complex in Mathura traditionally regarded as the birthplace of Lord Krishna.</p>
+            <div class="solo-tip"><strong>Solo tip</strong> Strict security applies — check current rules about phones, bags, and the cloakroom before arriving (verify before publishing).</div>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="mv-card" href="radha-rani-temple.html">
+          <div class="mv-media g3">
+            <img src="images/radha-rani-temple.jpg" alt="Hilltop domes and stairways of Shri Radha Rani Temple rising above Barsana"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="mv-body">
+            <span class="tag">Barsana</span>
+            <h3>Shri Radha Rani Temple</h3>
+            <p>A historic hilltop shrine in Barsana dedicated to Radha and Krishna together as Shri Laadli Lal, also known as Shriji Temple or Ladli Ji Temple.</p>
+            <div class="solo-tip"><strong>Solo tip</strong> Climb early to beat heat and keep spectacles, phones, and bags secure around monkeys.</div>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="mv-card" href="dwarkadhish-temple.html">
+          <div class="mv-media g1">
+            <img src="images/dwarkadhish-temple.jpg" alt="Ornate Rajasthani-style stone courtyard and archway of Dwarkadhish Temple in Mathura"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="mv-body">
+            <span class="tag gold">Mathura</span>
+            <h3>Dwarkadhish Temple</h3>
+            <p>A richly decorated temple in Mathura known for its ornate architecture and lively festival celebrations.</p>
+            <div class="solo-tip"><strong>Solo tip</strong> Visit during calm morning darshan hours and avoid unofficial guides demanding donations.</div>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="mv-card" href="vishram-ghat.html">
+          <div class="mv-media g2">
+            <img src="images/vishram-ghat.jpg" alt="Stone steps and evening lamps reflecting across the Yamuna River at Vishram Ghat in Mathura"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="mv-body">
+            <span class="tag">Yamuna Ghat</span>
+            <h3>Vishram Ghat</h3>
+            <p>The main ghat on the Yamuna in Mathura, associated with Krishna's rest, and known for its evening aarti and boat rides.</p>
+            <div class="solo-tip"><strong>Solo tip</strong> Watch slippery river steps, agree boat fares upfront, and insist on life jackets.</div>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="mv-card" href="banke-bihari-temple.html">
+          <div class="mv-media g5">
+            <img src="images/banke-bihari-temple.jpg" alt="Devotees entering the ornate traditional gateway of Banke Bihari Temple in Vrindavan"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="mv-body">
+            <span class="tag gold">Vrindavan</span>
+            <h3>Banke Bihari Temple</h3>
+            <p>One of Vrindavan's most beloved temples, known for its devotional atmosphere and very large crowds.</p>
+            <div class="solo-tip"><strong>Solo tip</strong> Go early, travel light inside narrow lanes, stay alert in dense crowds, and protect glasses from monkeys.</div>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="mv-card" href="prem-mandir.html">
+          <div class="mv-media g1">
+            <img src="images/prem-mandir.jpg" alt="Illuminated white marble facade and carvings of Prem Mandir in Vrindavan at dusk"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="mv-body">
+            <span class="tag">Vrindavan</span>
+            <h3>Prem Mandir</h3>
+            <p>A modern white marble temple in Vrindavan, known for its carvings and the evening light show.</p>
+            <div class="solo-tip"><strong>Solo tip</strong> Check official evening light-show timings locally and plan your e-rickshaw return before crowds leave.</div>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="mv-card" href="iskcon-vrindavan.html">
+          <div class="mv-media g2">
+            <img src="images/iskcon-vrindavan.jpg" alt="White marble domes and peaceful courtyard of ISKCON Krishna Balaram Mandir in Vrindavan"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="mv-body">
+            <span class="tag gold">Vrindavan</span>
+            <h3>ISKCON Vrindavan</h3>
+            <p>The Krishna Balaram Mandir, a peaceful temple complex with kirtan and a calm, clean atmosphere.</p>
+            <div class="solo-tip"><strong>Solo tip</strong> Dress modestly and pause inside the quiet courtyard away from busier market alleys.</div>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="mv-card" href="nidhivan.html">
+          <div class="mv-media g5">
+            <img src="images/nidhivan.jpg" alt="Shaded twisting tulsi grove pathways inside sacred Nidhivan in Vrindavan"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="mv-body">
+            <span class="tag">Sacred Grove</span>
+            <h3>Nidhivan</h3>
+            <p>A sacred grove in Vrindavan, known in local belief as a place linked to Krishna's divine play.</p>
+            <div class="solo-tip"><strong>Solo tip</strong> Approach respectfully, keep items safe from monkeys, and note entry may close after evening (verify before publishing).</div>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="mv-card" href="govardhan-hill.html">
+          <div class="mv-media g3">
+            <img src="images/govardhan-hill.jpg" alt="Sacred green ridge and tree-lined Parikrama pathway encircling Govardhan Hill near Mathura"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="mv-body">
+            <span class="tag gold">Parikrama</span>
+            <h3>Govardhan Hill</h3>
+            <p>A sacred hill near Mathura, known for the Govardhan Parikrama walk and its place in Krishna stories.</p>
+            <div class="solo-tip"><strong>Solo tip</strong> Govardhan Parikrama is a long walk — carry water, wear comfortable footwear, and check weather first.</div>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section id="festivals">
+      <div class="section-head">
+        <div class="label">Celebrate Braj</div>
+        <h2>Festivals of Mathura-Vrindavan</h2>
+      </div>
+      <div class="mv-grid-2">
+        <a class="mv-card" href="janmashtami.html">
+          <div class="mv-media g4">
+            <img src="images/janmashtami.jpg" alt="Illuminated temple facades celebrating Lord Krishna's birth during Janmashtami in Mathura"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="mv-body">
+            <span class="tag gold">Bhadrapada · Usually Aug – Sep</span>
+            <h3>Janmashtami</h3>
+            <p>Usually in the Hindu month of Bhadrapada (generally August to September), celebrating Krishna's birth across Mathura and Vrindavan.</p>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="mv-card" href="mathura-holi.html">
+          <div class="mv-media g3">
+            <img src="images/mathura-holi.jpg" alt="Cloud of bright gulal colours during traditional Holi and Lathmar Holi celebrations in Braj"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="mv-body">
+            <span class="tag">Phalguna · Usually Feb – Mar</span>
+            <h3>Holi and Lathmar Holi</h3>
+            <p>Usually in Phalguna (generally February to March), with vibrant celebrations in Mathura, Vrindavan, Barsana, and Nandgaon.</p>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="mv-card" href="govardhan-puja.html">
+          <div class="mv-media g1">
+            <img src="images/govardhan-puja.jpg" alt="Devotional Annakut offerings prepared during Govardhan Puja in Mathura and Vrindavan"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="mv-body">
+            <span class="tag gold">Day after Diwali · Oct – Nov</span>
+            <h3>Govardhan Puja</h3>
+            <p>Usually observed the day after Diwali (generally October to November), honouring Govardhan Hill with Annakut offerings and prayers.</p>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="mv-card" href="jhulan-yatra.html">
+          <div class="mv-media g2">
+            <img src="images/jhulan-yatra.jpg" alt="Floral decorated temple swings prepared for Jhulan Yatra during monsoon in Vrindavan"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="mv-body">
+            <span class="tag">Shravana · Usually Jul – Aug</span>
+            <h3>Jhulan Yatra</h3>
+            <p>Usually during the Hindu month of Shravana (generally July to August), with ornate floral swings for Radha and Krishna across Vrindavan temples.</p>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section id="food-trail">
+      <div class="section-head">
+        <div class="label">Eat local</div>
+        <h2>Mathura-Vrindavan food trail</h2>
+      </div>
+      <p class="food-intro">The Braj region is largely vegetarian, and many temple-area eateries serve sattvic food prepared without onion or garlic.</p>
+      <div class="card-grid-3">
+        <article class="info-card">
+          <div class="card-media g1"><span class="photo-note">Photo coming soon</span></div>
+          <div class="card-body">
+            <span class="tag gold">Iconic sweet</span>
+            <h3>Mathura Peda</h3>
+            <p>The famous slow-cooked milk-based sweet of Mathura, lightly caramelized and scented with cardamom — buy from reputable old shops.</p>
+          </div>
+        </article>
+        <article class="info-card">
+          <div class="card-media g3"><span class="photo-note">Photo coming soon</span></div>
+          <div class="card-body">
+            <span class="tag">Breakfast</span>
+            <h3>Kachori Sabzi</h3>
+            <p>A classic morning plate of crisp fried kachori paired with tangy spiced potato curry, widely available pure vegetarian.</p>
+          </div>
+        </article>
+        <article class="info-card">
+          <div class="card-media g5"><span class="photo-note">Photo coming soon</span></div>
+          <div class="card-body">
+            <span class="tag gold">Vegetarian staple</span>
+            <h3>Bedmi Puri with Aloo Sabzi</h3>
+            <p>Crisp spiced lentil-stuffed fried breads served hot with homestyle potato curry — often prepared sattvic without onion or garlic.</p>
+          </div>
+        </article>
+        <article class="info-card">
+          <div class="card-media g2"><span class="photo-note">Photo coming soon</span></div>
+          <div class="card-body">
+            <span class="tag">Drink</span>
+            <h3>Kulhad Lassi</h3>
+            <p>Thick, creamy sweetened yoghurt crowned with malai and served cool in earthy clay cups across market lanes.</p>
+          </div>
+        </article>
+        <article class="info-card">
+          <div class="card-media g4"><span class="photo-note">Photo coming soon</span></div>
+          <div class="card-body">
+            <span class="tag gold">Dessert</span>
+            <h3>Rabri</h3>
+            <p>Richly thickened sweetened milk layered with soft malai, often paired warm with crisp jalebi in evening sweet shops.</p>
+          </div>
+        </article>
+        <article class="info-card">
+          <div class="card-media g1"><span class="photo-note">Photo coming soon</span></div>
+          <div class="card-body">
+            <span class="tag">Sacred sweet</span>
+            <h3>Makhan Mishri</h3>
+            <p>Freshly churned white butter mixed gently with sugar crystals, traditionally linked to Krishna's childhood love of butter.</p>
+          </div>
+        </article>
+        <article class="info-card">
+          <div class="card-media g3"><span class="photo-note">Photo coming soon</span></div>
+          <div class="card-body">
+            <span class="tag gold">Festive drink</span>
+            <h3>Thandai</h3>
+            <p>A chilled spiced milk drink popular during festivals. Warning: some versions may contain bhang — always ask before drinking it.</p>
+          </div>
+        </article>
+        <article class="info-card">
+          <div class="card-media g5"><span class="photo-note">Photo coming soon</span></div>
+          <div class="card-body">
+            <span class="tag">Fresh sweet</span>
+            <h3>Jalebi</h3>
+            <p>Crisp, syrupy fried spirals best eaten piping hot in the morning beside kachori or topped with thick rabri.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="solo-tips">
+      <div class="section-head">
+        <div class="label">Stay smart</div>
+        <h2>Solo travel tips and safety</h2>
+      </div>
+      <div class="tips-card">
+        <ul class="tips-list">
+          <li><span class="tip-dot" aria-hidden="true"></span><span><strong>Watch for Vrindavan monkeys:</strong> Monkeys frequently snatch spectacles, phones, loose bags, and prasad — tuck everything securely away inside zipped backpacks.</span></li>
+          <li><span class="tip-dot" aria-hidden="true"></span><span><strong>Common scams &amp; official counters:</strong> Be wary of unofficial "pandas" or guides demanding donations, fake prasad sellers, and overpriced shops. Agree costs before any service and use official temple counters.</span></li>
+          <li><span class="tip-dot" aria-hidden="true"></span><span><strong>Crowds &amp; narrow lanes:</strong> Banke Bihari Temple, Janmashtami, and Holi draw extremely heavy crowds — arrive early, pack light, and leave uncomfortable gatherings immediately.</span></li>
+          <li><span class="tip-dot" aria-hidden="true"></span><span><strong>Holi &amp; bhang caution:</strong> Ask permission before colouring anyone, keep phones in waterproof pouches, and always confirm whether thandai contains bhang before drinking.</span></li>
+          <li><span class="tip-dot" aria-hidden="true"></span><span><strong>Weather, ghats &amp; temple security:</strong> Hot in summer and cold on winter mornings. Watch slippery Yamuna steps, wear life jackets on boats, and check strict phone/bag rules at Shri Krishna Janmabhoomi (verify before publishing).</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="plan-trip">
+      <div class="plan-box">
+        <div class="label">Need help planning?</div>
+        <h2>Plan this trip</h2>
+        <p>Want honest tips on safe stays, temple queues, and sattvic food trails in Mathura-Vrindavan? Message on WhatsApp.</p>
+        <div class="plan-actions">
+          <a class="btn whatsapp"
+            href="https://wa.me/919319704987?text=Hi%20Noorsafar!%20I%20would%20like%20help%20planning%20a%20solo%20trip%20to%20Mathura-Vrindavan."
+            target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            </svg>
+            Chat on WhatsApp
+          </a>
+          <a class="btn outline" href="index.html#itineraries">View itineraries</a>
+        </div>
+        <div class="plan-note">Placeholder WhatsApp number: +91 93197 04987 · Replace link before publishing.</div>
+      </div>
+    </section>
+
+    <div class="back-bar">
+      <a class="back-link" href="index.html#destinations">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5" />
+          <path d="M12 19l-7-7 7-7" />
+        </svg>
+        Back to destinations
+      </a>
+    </div>
+
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">Noor<span>safar</span> · Light of the Journey</div>
+        <div class="footer-links">
+          <a href="index.html#destinations">Destinations</a>
+          <a href="index.html#itineraries">Itineraries</a>
+          <a href="index.html#services">Services</a>
+          <a href="index.html#stories">Stories</a>
+          <a href="index.html#about">About</a>
+          <a href="https://instagram.com/noorsafar.india" style="color:var(--accent2)" target="_blank"
+            rel="noopener noreferrer">@noorsafar.india</a>
+        </div>
+      </div>
+      <div class="footer-note">
+        © 2026 Noorsafar · About · Contact · Privacy · Terms<br>
+        Disclosure: some links are affiliate links, and I may earn a commission if you buy through them. Sponsored
+        content is always labeled.
+      </div>
+    </footer>
+  </main>
+
+  <script src="nav.js"></script>
+</body>
+
+</html>
