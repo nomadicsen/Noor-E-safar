@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kashmir — Solo Travel, Lakes, Meadows &amp; Food Guide | Noorsafar</title>
+  <meta name="description"
+    content="Budget solo travel guide to Kashmir: Dal Lake, Amarnath Cave, Gulmarg, Pahalgam, Sonamarg, Mughal Gardens, Shankaracharya Temple, valley festivals, and Kashmiri food trail.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="attraction.css">
+  <link rel="stylesheet" href="place.css">
+  <style>
+    .region-nav {
+      padding-top: 28px;
+    }
+
+    .region-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .region-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+    }
+
+    .region-pill:hover,
+    .region-pill:focus-visible {
+      border-color: var(--accent);
+      background: var(--surface-elevated);
+      color: var(--accent);
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .region-pill:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .ks-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .ks-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .ks-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .ks-card:hover,
+    .ks-card:focus-visible {
+      transform: translateY(-3px);
+      border-color: rgba(224, 168, 71, 0.56);
+      box-shadow: var(--shadow-lg);
+      outline: none;
+    }
+
+    .ks-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .ks-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .ks-media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ks-card:hover .ks-media img {
+      transform: scale(1.05);
+    }
+
+    .ks-media .photo-note {
+      display: none;
+    }
+
+    .ks-media.is-missing .photo-note {
+      display: inline-flex;
+    }
+
+    .ks-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .ks-body h3 {
+      font-size: 1.2rem;
+      line-height: 1.25;
+    }
+
+    .ks-tagline {
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic;
+      font-size: 0.96rem;
+      color: var(--accent);
+      margin-top: -4px;
+    }
+
+    .ks-body p {
+      font-size: 0.93rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .solo-tip {
+      margin-top: 2px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(15, 28, 36, 0.72);
+      border: 1px solid rgba(43, 179, 163, 0.24);
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: rgba(243, 237, 228, 0.88);
+    }
+
+    .solo-tip strong {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-right: 6px;
+    }
+
+    .read-more {
+      margin-top: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .read-more .arrow {
+      display: inline-block;
+      transition: transform 0.22s ease;
+    }
+
+    .ks-card:hover .read-more .arrow,
+    .ks-card:focus-visible .read-more .arrow {
+      transform: translateX(4px);
+    }
+
+    .food-intro {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-top: -8px;
+      margin-bottom: 22px;
+      max-width: 70ch;
+    }
+
+    .back-bar {
+      padding: 44px 0 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .back-bar .back-link {
+      margin-bottom: 0;
+      padding: 11px 22px;
+      font-size: 0.92rem;
+      min-height: 44px;
+    }
+
+    @media (max-width: 960px) {
+      .ks-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .ks-grid-2,
+      .ks-grid-3 {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .ks-body {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="nav-bar" id="nav-bar">
+    <div class="wrap">
+      <nav>
+        <a class="logo" href="index.html#top">Noor<span>safar</span></a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu"
+          aria-expanded="false" aria-controls="nav-links">
+          <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+          <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+        <div class="nav-links" id="nav-links">
+          <a href="index.html#destinations">Destinations</a>
+          <a href="index.html#itineraries">Itineraries</a>
+          <a href="index.html#services">Plan my trip</a>
+          <a href="index.html#stories">Stories</a>
+          <a href="index.html#about">About</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <header class="attr-hero" id="top">
+    <img class="attr-hero-img" src="images/kashmir-dal-lake.jpg"
+      alt="Traditional wooden shikaras gliding across mirror-calm Dal Lake with Himalayan peaks behind Srinagar in Kashmir">
+    <div class="wrap attr-hero-inner">
+      <a class="back-link" href="index.html#destinations">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5" />
+          <path d="M12 19l-7-7 7-7" />
+        </svg>
+        Back to destinations
+      </a>
+      <div class="attr-hero-copy">
+        <div class="hero-badge">Alpine Lakes · Himalayan Valley</div>
+        <h1>Kashmir</h1>
+        <p>Lakes, meadows, snow peaks and the flavours of the valley</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="facts-section" aria-label="Quick facts about Kashmir">
+      <div class="facts-grid">
+        <div class="fact-card">
+          <div class="fact-label">Best season</div>
+          <div class="fact-value">Apr – Oct &amp; Winter</div>
+          <div class="fact-note">Lush meadows in spring/summer, snow in winter. Check advisories (verify before publishing).</div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-label">Ideal days</div>
+          <div class="fact-value">5 – 7 days</div>
+          <div class="fact-note">Covers Srinagar, Gulmarg, Pahalgam, and Sonamarg (verify before publishing).</div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-label">Daily budget</div>
+          <div class="fact-value">Placeholder</div>
+          <div class="fact-note">Depends on stays, season, and transport. Check current rates (verify before publishing).</div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-label">How to reach</div>
+          <div class="fact-value">Flight or road</div>
+          <div class="fact-note">Via Srinagar airport or highway from Jammu. Check road &amp; weather updates (verify before publishing).</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="region-nav" aria-label="Jump to section">
+      <div class="region-pills">
+        <a class="region-pill" href="#attractions">Attractions</a>
+        <a class="region-pill" href="#festivals">Festivals</a>
+        <a class="region-pill" href="#food-trail">Food trail</a>
+      </div>
+    </div>
+
+    <section id="attractions">
+      <div class="section-head">
+        <div class="label">Explore Kashmir</div>
+        <h2>Top attractions in Kashmir</h2>
+      </div>
+      <div class="ks-grid-2">
+        <a class="ks-card" href="dal-lake.html">
+          <div class="ks-media g2">
+            <img src="images/dal-lake.jpg" alt="Wooden shikaras and carved houseboats reflecting mountain ridges on Dal Lake in Srinagar"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="ks-body">
+            <span class="tag gold">Srinagar</span>
+            <h3>Dal Lake, Srinagar</h3>
+            <div class="ks-tagline">The Jewel of Srinagar</div>
+            <p>An iconic lake surrounded by mountains and traditional houseboats, known for shikara rides, floating markets, houseboat stays, and beautiful sunrise and sunset views.</p>
+            <div class="solo-tip"><strong>Solo tip</strong> Agree shikara prices before boarding, pick a reviewed houseboat, and stay polite but firm with touts.</div>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="ks-card" href="amarnath-cave.html">
+          <div class="ks-media g4">
+            <img src="images/amarnath-cave.jpg" alt="High snow-lined Himalayan mountain trail leading toward Amarnath Cave Temple"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="ks-body">
+            <span class="tag">Sacred Pilgrimage</span>
+            <h3>Amarnath Cave Temple</h3>
+            <div class="ks-tagline">The Sacred Himalayan Pilgrimage</div>
+            <p>A sacred Hindu pilgrimage site high in the Himalayas, famous for the naturally formed ice Shivlinga and the annual Amarnath Yatra — a challenging journey through breathtaking mountain landscapes.</p>
+            <div class="solo-tip"><strong>Solo tip</strong> Use only official Shri Amarnathji Shrine Board channels for mandatory registration and health checks; beware unofficial agents.</div>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="ks-card" href="gulmarg.html">
+          <div class="ks-media g1">
+            <img src="images/gulmarg.jpg" alt="Snow-dusted peaks and expansive alpine meadows surrounding Gulmarg in Kashmir"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="ks-body">
+            <span class="tag gold">Hill Station</span>
+            <h3>Gulmarg</h3>
+            <div class="ks-tagline">The Meadow of Flowers</div>
+            <p>A hill station known for snow-covered mountains, green meadows, and Himalayan views, offering the Gulmarg Gondola, skiing and snow activities in winter, and scenic walks in summer.</p>
+            <div class="solo-tip"><strong>Solo tip</strong> Snow and road conditions shift fast after snowfall — check official advisories before travelling up.</div>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="ks-card" href="pahalgam.html">
+          <div class="ks-media g5">
+            <img src="images/pahalgam.jpg" alt="Pine-lined valley and rushing glacial waters of the Lidder River at Pahalgam in Kashmir"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="ks-body">
+            <span class="tag">Valley</span>
+            <h3>Pahalgam</h3>
+            <div class="ks-tagline">The Valley of Shepherds</div>
+            <p>A peaceful mountain destination with green valleys, the Lidder River, pine forests, and snow peaks — including Betaab Valley and Aru Valley — great for nature walks, photography, and adventure.</p>
+            <div class="solo-tip"><strong>Solo tip</strong> Confirm local union taxi rules and total fares clearly before visiting nearby side valleys.</div>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="ks-card" href="sonamarg.html">
+          <div class="ks-media g3">
+            <img src="images/sonamarg.jpg" alt="Golden alpine meadows framed by glaciers and towering snow peaks in Sonamarg, Kashmir"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="ks-body">
+            <span class="tag gold">Alpine Valley</span>
+            <h3>Sonamarg</h3>
+            <div class="ks-tagline">The Meadow of Gold</div>
+            <p>A spectacular valley of alpine meadows, glaciers, and snow peaks, with Thajiwas Glacier, river valleys, trekking, and seasonal snow experiences.</p>
+            <div class="solo-tip"><strong>Solo tip</strong> Roads can close after snowfall, so confirm winter access and official road status before leaving Srinagar.</div>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="ks-card" href="mughal-gardens.html">
+          <div class="ks-media g2">
+            <img src="images/mughal-gardens.jpg" alt="Terraced lawns, fountains, and vibrant blooms overlooking Dal Lake at the Mughal Gardens in Srinagar"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="ks-body">
+            <span class="tag">Heritage Gardens</span>
+            <h3>Mughal Gardens</h3>
+            <div class="ks-tagline">A Royal Garden Experience</div>
+            <p>The historic gardens of Srinagar, especially Shalimar Bagh and Nishat Bagh, known for terraced lawns, fountains, colourful flowers, classic Mughal design, and views of Dal Lake.</p>
+            <div class="solo-tip"><strong>Solo tip</strong> Pair Shalimar and Nishat along the Boulevard Road loop early before weekend crowds build.</div>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="ks-card" href="shankaracharya-temple.html">
+          <div class="ks-media g4">
+            <img src="images/shankaracharya-temple.jpg" alt="Ancient stone Shankaracharya Temple perched atop its hill overlooking Dal Lake and Srinagar"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="ks-body">
+            <span class="tag gold">Hilltop Shrine</span>
+            <h3>Shankaracharya Temple</h3>
+            <div class="ks-tagline">A Sacred Hilltop Shrine</div>
+            <p>An ancient Shiva temple perched on Shankaracharya Hill above Srinagar, combining traditional stone architecture with panoramic views of Dal Lake and the city below.</p>
+            <div class="solo-tip"><strong>Solo tip</strong> Dress modestly and check current security rules regarding phones and bags before heading up (verify before publishing).</div>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section id="festivals">
+      <div class="section-head">
+        <div class="label">Celebrate Kashmir</div>
+        <h2>Festivals of Kashmir</h2>
+      </div>
+      <div class="ks-grid-2">
+        <a class="ks-card" href="tulip-festival.html">
+          <div class="ks-media g3">
+            <img src="images/tulip-festival.jpg" alt="Rows of blooming tulips below misty mountain slopes during the Srinagar Tulip Festival"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="ks-body">
+            <span class="tag gold">Spring · Late Mar – Apr</span>
+            <h3>Tulip Festival</h3>
+            <p>Usually in spring (generally late March to April) at Srinagar's Tulip Garden, with millions of tulips, cultural performances, and local handicrafts. Bloom timing depends on weather.</p>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="ks-card" href="eid-ul-fitr.html">
+          <div class="ks-media g1">
+            <img src="images/eid-ul-fitr.jpg" alt="Festive lights, sweet stalls, and community celebrations during Eid-ul-Fitr in Srinagar"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="ks-body">
+            <span class="tag">Lunar Calendar · Shifts Yearly</span>
+            <h3>Eid-ul-Fitr</h3>
+            <p>Marks the end of Ramadan with special prayers, family gatherings, traditional food, and festive markets. Exact dates follow the lunar calendar every year.</p>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="ks-card" href="navreh.html">
+          <div class="ks-media g5">
+            <img src="images/navreh.jpg" alt="Traditional ceremonial thali prepared for Navreh, the Kashmiri Pandit New Year"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="ks-body">
+            <span class="tag gold">Spring · Usually Mar – Apr</span>
+            <h3>Navreh</h3>
+            <p>The Kashmiri Pandit New Year, usually around the first day of Chaitra Navratri (generally March to April), marked by a traditional thali, prayers, and family traditions.</p>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="ks-card" href="kheer-bhawani-mela.html">
+          <div class="ks-media g4">
+            <img src="images/kheer-bhawani-mela.jpg" alt="Chinar trees shading the sacred spring courtyard at Kheer Bhawani Temple in Tulmulla"
+              loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('is-missing');">
+            <span class="photo-note">Photo coming soon</span>
+          </div>
+          <div class="ks-body">
+            <span class="tag">Jyeshtha Ashtami · May – Jun</span>
+            <h3>Kheer Bhawani Mela</h3>
+            <p>An annual religious gathering at the Kheer Bhawani Temple in Tulmulla, usually around Jyeshtha Ashtami (generally May to June), where devotees offer prayers.</p>
+            <span class="read-more">Read more <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section id="food-trail">
+      <div class="section-head">
+        <div class="label">Eat local</div>
+        <h2>Kashmir food trail</h2>
+      </div>
+      <p class="food-intro">Kashmiri cuisine features many rich non-vegetarian dishes, especially in celebratory spreads like Wazwan — vegetarian travelers still have standout classics such as Kashmiri Dum Aloo, Nadru Yakhni, Modur Pulao, Shufta, and Kahwa.</p>
+      <div class="card-grid-3">
+        <article class="info-card">
+          <div class="card-media g1"><span class="photo-note">Photo coming soon</span></div>
+          <div class="card-body">
+            <span class="tag gold">Vegetarian</span>
+            <h3>Kashmiri Dum Aloo</h3>
+            <p>Whole baby potatoes gently cooked in a flavourful, tangy yoghurt-based gravy scented with ginger and fennel — completely vegetarian.</p>
+          </div>
+        </article>
+        <article class="info-card">
+          <div class="card-media g5"><span class="photo-note">Photo coming soon</span></div>
+          <div class="card-body">
+            <span class="tag">Non-vegetarian</span>
+            <h3>Yakhni</h3>
+            <p>A mild, comforting yoghurt-based curry perfumed with cardamom and dried mint, traditionally prepared with tender mutton.</p>
+          </div>
+        </article>
+        <article class="info-card">
+          <div class="card-media g2"><span class="photo-note">Photo coming soon</span></div>
+          <div class="card-body">
+            <span class="tag gold">Vegetarian</span>
+            <h3>Modur Pulao</h3>
+            <p>A subtly sweet Kashmiri rice dish prepared with saffron, dry fruits, nuts, ghee, and gentle warming spices — vegetarian festive favourite.</p>
+          </div>
+        </article>
+        <article class="info-card">
+          <div class="card-media g1"><span class="photo-note">Photo coming soon</span></div>
+          <div class="card-body">
+            <span class="tag gold">Vegetarian</span>
+            <h3>Nadru Yakhni</h3>
+            <p>Crisp sliced lotus stem simmered delicately in a fragrant yoghurt-based gravy — a prized vegetarian dish of Kashmir.</p>
+          </div>
+        </article>
+        <article class="info-card">
+          <div class="card-media g3"><span class="photo-note">Photo coming soon</span></div>
+          <div class="card-body">
+            <span class="tag gold">Vegetarian drink</span>
+            <h3>Kashmiri Kahwa</h3>
+            <p>A warming saffron green tea brewed with cinnamon, cardamom, and slivered almonds — vegetarian and ideal on chilly valley mornings.</p>
+          </div>
+        </article>
+        <article class="info-card">
+          <div class="card-media g4"><span class="photo-note">Photo coming soon</span></div>
+          <div class="card-body">
+            <span class="tag gold">Vegetarian sweet</span>
+            <h3>Shufta</h3>
+            <p>A rich traditional Kashmiri dessert combining dry fruits, nuts, paneer, and aromatic sweet spices — vegetarian celebration treat.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="solo-tips">
+      <div class="section-head">
+        <div class="label">Stay smart</div>
+        <h2>Solo travel tips and safety</h2>
+      </div>
+      <div class="tips-card">
+        <ul class="tips-list">
+          <li><span class="tip-dot" aria-hidden="true"></span><span><strong>Check official advisories regularly:</strong> Travel conditions, security situations, and local advisories in the region can change — always verify the latest official advisories plus road and weather updates before and during your trip.</span></li>
+          <li><span class="tip-dot" aria-hidden="true"></span><span><strong>Winter roads &amp; snow planning:</strong> Gulmarg, Sonamarg, and mountain passes can close suddenly after snowfall; build buffer days and carry warm layered clothing.</span></li>
+          <li><span class="tip-dot" aria-hidden="true"></span><span><strong>Amarnath Yatra official channels only:</strong> Register and book services exclusively through the official Shri Amarnathji Shrine Board — avoid unofficial agents.</span></li>
+          <li><span class="tip-dot" aria-hidden="true"></span><span><strong>Agree Dal Lake &amp; cab prices upfront:</strong> Fix shikara fares before boarding, stay in reviewed houseboats, and verify local taxi rules around Pahalgam and Sonamarg.</span></li>
+          <li><span class="tip-dot" aria-hidden="true"></span><span><strong>Respectful site etiquette:</strong> Dress modestly and follow phone, bag, and shoe rules at Shankaracharya Temple, Kheer Bhawani, and all places of worship.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="plan-trip">
+      <div class="plan-box">
+        <div class="label">Need help planning?</div>
+        <h2>Plan this trip</h2>
+        <p>Want honest tips on safe stays, seasons, and solo routes across Kashmir? Message on WhatsApp.</p>
+        <div class="plan-actions">
+          <a class="btn whatsapp"
+            href="https://wa.me/919319704987?text=Hi%20Noorsafar!%20I%20would%20like%20help%20planning%20a%20solo%20trip%20to%20Kashmir."
+            target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            </svg>
+            Chat on WhatsApp
+          </a>
+          <a class="btn outline" href="index.html#itineraries">View itineraries</a>
+        </div>
+        <div class="plan-note">Placeholder WhatsApp number: +91 93197 04987 · Replace link before publishing.</div>
+      </div>
+    </section>
+
+    <div class="back-bar">
+      <a class="back-link" href="index.html#destinations">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5" />
+          <path d="M12 19l-7-7 7-7" />
+        </svg>
+        Back to destinations
+      </a>
+    </div>
+
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">Noor<span>safar</span> · Light of the Journey</div>
+        <div class="footer-links">
+          <a href="index.html#destinations">Destinations</a>
+          <a href="index.html#itineraries">Itineraries</a>
+          <a href="index.html#services">Services</a>
+          <a href="index.html#stories">Stories</a>
+          <a href="index.html#about">About</a>
+          <a href="https://instagram.com/noorsafar.india" style="color:var(--accent2)" target="_blank"
+            rel="noopener noreferrer">@noorsafar.india</a>
+        </div>
+      </div>
+      <div class="footer-note">
+        © 2026 Noorsafar · About · Contact · Privacy · Terms<br>
+        Disclosure: some links are affiliate links, and I may earn a commission if you buy through them. Sponsored
+        content is always labeled.
+      </div>
+    </footer>
+  </main>
+
+  <script src="nav.js"></script>
+</body>
+
+</html>
